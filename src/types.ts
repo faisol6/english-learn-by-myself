@@ -155,8 +155,11 @@ export interface GrammarRuleRow {
   form: string;
   meaningTh: string;
   whenToUseTh: string;
+  bullets?: string[];
   exampleEn: string;
   exampleTh: string;
+  rightExample?: string;
+  wrongExample?: string;
   nativeNoteTh?: string;
 }
 
@@ -172,6 +175,7 @@ export interface GrammarQuizItem {
 export interface GrammarModule {
   id: string;
   badge: string;
+  shortTabLabel: string;
   title: string;
   titleTh: string;
   whyNeededTh: string;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import {
   BookOpen,
   CheckCircle2,
@@ -21,6 +21,43 @@ interface GrammarBlueprintViewProps {
   onPracticeMinutes: (mins: number, xp: number) => void;
 }
 
+/**
+ * Renders inline highlight pills for `token`, bold for **text**, and subtle italic emphasis for *text*
+ */
+function renderHighlightedText(text: string): ReactNode {
+  const tokenRegex = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  const parts = text.split(tokenRegex);
+
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`')) {
+      const inner = part.slice(1, -1);
+      return (
+        <span
+          key={idx}
+          className="inline-block px-1.5 py-0.5 mx-0.5 rounded-md bg-[#E3EDE2] text-[#244328] font-display font-bold text-[0.9em] border border-[#5D7360]/25 align-baseline leading-tight"
+        >
+          {inner}
+        </span>
+      );
+    }
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-bold text-[#222822]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return (
+        <span key={idx} className="font-display font-semibold text-[#314A34]">
+          {part.slice(1, -1)}
+        </span>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
+
 export function GrammarBlueprintView({
   accent,
   speechRate,
@@ -31,6 +68,10 @@ export function GrammarBlueprintView({
   const [selectedId, setSelectedId] = useState<string>(GRAMMAR_MODULES[0].id);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [activeSubMode, setActiveSubMode] = useState<'learn' | 'quiz' | 'speak'>('learn');
+
+  const validCompletedCount = GRAMMAR_MODULES.filter((m) =>
+    completedGrammarIds.includes(m.id)
+  ).length;
 
   const activeModule =
     GRAMMAR_MODULES.find((m) => m.id === selectedId) ?? GRAMMAR_MODULES[0];
@@ -59,35 +100,28 @@ export function GrammarBlueprintView({
 
   return (
     <div className="space-y-6 pb-8 animate-fade-up">
-      {/* Reassuring Header */}
+      {/* Header & 6 Core Module Pills */}
       <section className="matte-card rounded-[28px] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#5E7060]">
-            Spoken Grammar Blueprint
+            Spoken Core Blueprint
           </p>
           <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#E3EDE2] text-[#3F5742]">
-            ผ่านแล้ว {completedGrammarIds.length}/{GRAMMAR_MODULES.length} แก่นหลัก
+            ผ่านแล้ว {validCompletedCount}/{GRAMMAR_MODULES.length} แก่นหลัก
           </span>
         </div>
         <h1 className="text-2xl font-bold text-[#2B302A] mt-1">
-          เบสิค & แก่นภาษาพูด (เข้าใจ 5 เรื่องนี้ พูดต่อยอดได้ 90%)
+          เบสิค & แก่นภาษาพูด (เข้าใจ 6 แก่นนี้ เอาไปพูดจริงได้ทันที)
         </h1>
         <p className="text-xs sm:text-sm text-[#586559] mt-1.5 leading-relaxed">
-          ไม่ต้องท่องตำราแกรมมาร์เป็นเล่มๆ! แค่แม่น Pronouns, 5W1H, -ing/-ed, can/could/would และ have/has + 5 Tenses หลัก คุณจะสร้างประโยคพูดเองได้ทุกสถานการณ์โดยไม่ติดขัด
+          ไม่ต้องท่องศัพท์ตำราให้ปวดหัว! สรุปเป็นภาษาไทยบ้านๆ ด้วย “อารมณ์ของคำ”, “สิ่งที่ตามหลัง” และ “จุดกันพลาด” สำหรับใช้คุยงาน ประชุม สัมภาษณ์ และเล่นเกมได้จริง
         </p>
 
-        {/* 5 Module Selector Pills */}
+        {/* 6 Module Selector Pills */}
         <div className="mt-4 flex flex-wrap gap-2">
-          {GRAMMAR_MODULES.map((mod, idx) => {
+          {GRAMMAR_MODULES.map((mod) => {
             const isSelected = mod.id === activeModule.id;
             const done = completedGrammarIds.includes(mod.id);
-            const shortLabels = [
-              '1. Pronouns (10/10)',
-              '2. What / When / 5W1H (10/10)',
-              '3. -ing vs -ed (8/10)',
-              '4. can / could / would (9/10)',
-              '5. have / has & 5 Tenses (8/10)',
-            ];
             return (
               <button
                 key={mod.id}
@@ -105,31 +139,27 @@ export function GrammarBlueprintView({
                 }`}
               >
                 {done && <CheckCircle2 className="w-3.5 h-3.5" />}
-                <span>{shortLabels[idx] ?? mod.title}</span>
+                <span>{mod.shortTabLabel}</span>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Interactive 4-Picture Verb Mirror & Top 20 Irregular Verbs Studio */}
-      <VerbMirrorTrainer
-        accent={accent}
-        speechRate={speechRate}
-        onPracticeMinutes={onPracticeMinutes}
-      />
-
-      {/* Active Module Detail */}
-      <section key={activeModule.id} className="matte-card rounded-[28px] p-5 sm:p-6 space-y-5 animate-fade-up">
+      {/* Active Core Module Detail */}
+      <section
+        key={activeModule.id}
+        className="matte-card rounded-[28px] p-5 sm:p-6 space-y-5 animate-fade-up"
+      >
         <div>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#F3DFCC] text-[#6D4826]">
             {activeModule.badge}
           </span>
-          <h2 className="mt-2.5 text-xl sm:text-2xl font-bold text-[#2B302A]">
-            {activeModule.titleTh}
+          <h2 className="mt-2.5 text-xl sm:text-2xl font-bold text-[#2B302A] leading-snug">
+            {renderHighlightedText(activeModule.titleTh)}
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#546155] leading-relaxed">
-            {activeModule.whyNeededTh}
+            {renderHighlightedText(activeModule.whyNeededTh)}
           </p>
         </div>
 
@@ -138,7 +168,7 @@ export function GrammarBlueprintView({
           <Lightbulb className="w-5 h-5 text-[#4E6C51] shrink-0 mt-0.5" />
           <div className="text-xs sm:text-sm text-[#354537] leading-relaxed">
             <span className="font-bold">สูตรจำเร็วใน 10 วินาที: </span>
-            {activeModule.quickFormulaTh}
+            {renderHighlightedText(activeModule.quickFormulaTh)}
           </div>
         </div>
 
@@ -186,18 +216,20 @@ export function GrammarBlueprintView({
 
         {/* SUBMODE 1: LEARN CARDS */}
         {activeSubMode === 'learn' && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {activeModule.rows.map((row) => (
               <div
                 key={row.form}
-                className="rounded-2xl bg-white/85 border border-[#5D7360]/14 p-4 sm:p-5 space-y-2.5"
+                className="rounded-2xl bg-white/90 border border-[#5D7360]/14 p-4 sm:p-5 space-y-3 shadow-sm"
               >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-display font-extrabold text-base sm:text-lg text-[#2B302A]">
-                      {row.form}
+                <div className="flex flex-wrap items-start justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-bold text-base sm:text-lg text-[#2B302A] leading-snug">
+                      {renderHighlightedText(row.form)}
                     </h3>
-                    <p className="text-xs font-semibold text-[#536D56] mt-0.5">{row.meaningTh}</p>
+                    <p className="text-xs font-semibold text-[#536D56] mt-0.5">
+                      {renderHighlightedText(row.meaningTh)}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -209,19 +241,62 @@ export function GrammarBlueprintView({
                   </button>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#576458]">{row.whenToUseTh}</p>
+                <p className="text-xs sm:text-sm text-[#4D5A4E] leading-relaxed">
+                  {renderHighlightedText(row.whenToUseTh)}
+                </p>
 
-                <div className="rounded-xl bg-[#F2F5F1] px-3.5 py-2.5">
-                  <p className="font-display font-bold text-sm sm:text-base text-[#272D27]">
+                {row.bullets && row.bullets.length > 0 && (
+                  <ul className="space-y-1.5 pl-1">
+                    {row.bullets.map((bullet, bIdx) => (
+                      <li
+                        key={bIdx}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#3F4D40] leading-relaxed"
+                      >
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#68806B] shrink-0" />
+                        <span>{renderHighlightedText(bullet)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* Main Audio Example Box */}
+                <div className="rounded-xl bg-[#F2F5F1] px-3.5 py-2.5 border border-[#5D7360]/10">
+                  <p className="font-display font-bold text-sm sm:text-base text-[#252B25]">
                     “{row.exampleEn}”
                   </p>
                   <p className="text-xs text-[#5E6B5F] mt-0.5">{row.exampleTh}</p>
                 </div>
 
+                {/* Right vs Wrong Comparison Box */}
+                {(row.rightExample || row.wrongExample) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                    {row.rightExample && (
+                      <div className="rounded-xl bg-[#E7F2E7] border border-[#5C8660]/25 px-3.5 py-2.5">
+                        <p className="text-[11px] font-extrabold text-[#2B542F]">
+                          ✅ พูดแบบนี้ถูก
+                        </p>
+                        <p className="mt-1 font-display text-xs sm:text-sm font-semibold text-[#203D23] leading-relaxed">
+                          {renderHighlightedText(row.rightExample)}
+                        </p>
+                      </div>
+                    )}
+                    {row.wrongExample && (
+                      <div className="rounded-xl bg-[#FAEEEA] border border-[#C86E56]/25 px-3.5 py-2.5">
+                        <p className="text-[11px] font-extrabold text-[#9A3F29]">
+                          ❌ อย่าเผลอพูดแบบนี้
+                        </p>
+                        <p className="mt-1 font-display text-xs sm:text-sm font-semibold text-[#7A3220] leading-relaxed">
+                          {renderHighlightedText(row.wrongExample)}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {row.nativeNoteTh && (
-                  <p className="text-xs text-[#6B4E31] bg-[#F8EFE6] px-3 py-2 rounded-xl">
-                    <span className="font-bold">เคล็ดลับ Native: </span>
-                    {row.nativeNoteTh}
+                  <p className="text-xs text-[#6B4E31] bg-[#F8EFE6] px-3.5 py-2.5 rounded-xl leading-relaxed">
+                    <span className="font-bold">💡 </span>
+                    {renderHighlightedText(row.nativeNoteTh)}
                   </p>
                 )}
               </div>
@@ -233,7 +308,7 @@ export function GrammarBlueprintView({
                 onClick={() => setActiveSubMode('quiz')}
                 className="sand-pill-btn px-6 py-3 rounded-full font-bold text-sm cursor-pointer"
               >
-                ลองทำควิซเช็กความเข้าใจ →
+                ลองทำควิซเช็กจุดกันพลาด →
               </button>
             </div>
           </div>
@@ -251,8 +326,8 @@ export function GrammarBlueprintView({
                   key={q.id}
                   className="rounded-2xl bg-white/85 border border-[#5D7360]/14 p-4 sm:p-5 space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#5E7060]">
-                    ข้อที่ {qIdx + 1}: {q.promptTh}
+                  <p className="text-xs font-semibold text-[#5E7060] leading-relaxed">
+                    ข้อที่ {qIdx + 1}: {renderHighlightedText(q.promptTh)}
                   </p>
                   <p className="font-display font-bold text-base sm:text-lg text-[#2B302A]">
                     {q.sentenceWithBlank}
@@ -288,8 +363,10 @@ export function GrammarBlueprintView({
                           : 'bg-[#F7ECE6] text-[#8B4A31]'
                       }`}
                     >
-                      <span className="font-bold">{isCorrect ? '✓ ถูกต้อง! ' : 'อธิบายเพิ่ม: '}</span>
-                      {q.explanationTh}
+                      <span className="font-bold">
+                        {isCorrect ? '✓ ถูกต้อง! ' : 'อธิบายเพิ่ม: '}
+                      </span>
+                      {renderHighlightedText(q.explanationTh)}
                     </p>
                   )}
                 </div>
@@ -304,7 +381,7 @@ export function GrammarBlueprintView({
                   </p>
                   <p className="text-xs text-[#4C624E]">
                     {moduleCorrectCount >= 2
-                      ? 'เยี่ยมมาก! ไปลองฝึกพูดโครงสร้างนี้ให้ออกปากอัตโนมัติกันต่อเลย'
+                      ? 'เยี่ยมมาก! ไปลองฝึกพูดประโยคจริงให้ออกปากอัตโนมัติกันต่อเลย'
                       : 'ลองอ่านคำอธิบายด้านบนแล้วแตะเปลี่ยนคำตอบเพื่อลองใหม่ได้เลยครับ'}
                   </p>
                 </div>
@@ -324,7 +401,7 @@ export function GrammarBlueprintView({
         {activeSubMode === 'speak' && (
           <div className="space-y-4">
             <p className="text-xs sm:text-sm text-[#586559]">
-              ความรู้แกรมมาร์จะเปลี่ยนเป็น “ทักษะการพูด” เมื่อคุณออกเสียงจริงซ้ำๆ จนลิ้นชินครับ ลองกดฟังแล้วพูดตามทั้ง 2 ประโยคนี้ดูนะ
+              เข้าใจอย่างเดียวยังพูดไม่คล่อง ต้องฝึกออกเสียงจริงให้ปากชินครับ ลองกดฟังแล้วพูดตามทั้ง 2 ประโยคนี้ดูนะ
             </p>
             {activeModule.speakingPractice.map((drill) => (
               <SpeakingStudioCard
@@ -341,6 +418,13 @@ export function GrammarBlueprintView({
           </div>
         )}
       </section>
+
+      {/* Interactive 4-Picture Verb Mirror & Top 20 Irregular Verbs Studio */}
+      <VerbMirrorTrainer
+        accent={accent}
+        speechRate={speechRate}
+        onPracticeMinutes={onPracticeMinutes}
+      />
     </div>
   );
 }

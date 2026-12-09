@@ -339,11 +339,11 @@ export function buildMirrorPictures(
       id: 'routine',
       stepNum: 'ภาพที่ 1',
       pictureTitleTh: 'ภาพของ “กิจวัตรและความจริง”',
-      tenseEn: 'Present Simple',
+      tenseEn: 'ทำประจำ / ความจริง',
       mentalImageTh: 'เรื่องที่ทำเป็นประจำ นิสัย หรือความจริงทั่วไป (ไม่เจาะจงว่ากำลังทำอยู่ตอนนี้)',
       formulaShortTh: subj.isThird
-        ? `ประธาน ${subj.id} (คนเดียว) → กริยาเติม s/es (${presentVerb})`
-        : `กริยาช่อง 1 ปกติได้เลย (${presentVerb})`,
+        ? `ประธาน ${subj.id} (คนเดียว) → กริยาลงท้ายด้วย s (${presentVerb})`
+        : `กริยาร่างเดิมเพียวๆ ได้เลย (${presentVerb})`,
       keywords: ['always (เสมอ)', 'usually (ปกติ)', 'every day (ทุกวัน)'],
       sentenceEn: routineSentence,
       highlightedVerb: presentVerb,
@@ -353,7 +353,7 @@ export function buildMirrorPictures(
       id: 'now',
       stepNum: 'ภาพที่ 2',
       pictureTitleTh: 'ภาพของ “กำลังทำอยู่ ณ วินาทีนี้”',
-      tenseEn: 'Present Continuous',
+      tenseEn: 'กำลังทำอยู่ตอนนี้',
       mentalImageTh: 'เหตุการณ์ที่กำลังเคลื่อนไหวอยู่ต่อหน้าต่อตาในขณะที่พูด (-ing = ภาพเคลื่อนไหว)',
       formulaShortTh: `${subj.id} ${subj.be} + กริยาเติม -ing (${subj.be} ${verb.ving})`,
       keywords: ['now (ตอนนี้)', 'right now (เดี๋ยวนี้)', 'at the moment (ขณะนี้)'],
@@ -365,7 +365,7 @@ export function buildMirrorPictures(
       id: 'past',
       stepNum: 'ภาพที่ 3',
       pictureTitleTh: 'ภาพของ “จบไปแล้วในอดีต”',
-      tenseEn: 'Past Simple',
+      tenseEn: 'ทำจบไปแล้วในอดีต',
       mentalImageTh: 'เหตุการณ์ที่เกิดขึ้นและจบลงไปแล้ว ไม่เกี่ยวกับปัจจุบันแล้ว',
       formulaShortTh: verb.irregular
         ? `กริยาช่อง 2 เปลี่ยนรูป: ${verb.v1} → ${verb.v2}`
@@ -379,8 +379,8 @@ export function buildMirrorPictures(
       id: 'future',
       stepNum: 'ภาพที่ 4',
       pictureTitleTh: 'ภาพของ “สิ่งที่จะทำในอนาคต”',
-      tenseEn: 'Future (will / going to)',
-      mentalImageTh: 'เรื่องที่ยังไม่เกิด แต่ตั้งใจหรือคาดว่าจะทำ (วาง will หรือ going to หน้าช่อง 1 ง่ายที่สุด!)',
+      tenseEn: 'will / be going to',
+      mentalImageTh: 'เรื่องที่ยังไม่เกิด แต่ตั้งใจหรือคาดว่าจะทำ (วาง will หรือ be going to หน้าช่อง 1 ง่ายที่สุด!)',
       formulaShortTh: `will ${verb.v1} / ${subj.be} going to ${verb.v1} (ไม่ต้องเปลี่ยนรูปกริยาเลย!)`,
       keywords: ['tomorrow (พรุ่งนี้)', 'next week (สัปดาห์หน้า)', 'soon (เร็วๆ นี้)'],
       sentenceEn: `${subj.id} will ${verb.v1} ${verb.objectEn} tomorrow.`,
@@ -390,8 +390,8 @@ export function buildMirrorPictures(
     {
       id: 'experience',
       stepNum: 'ภาพพิเศษ +1',
-      pictureTitleTh: 'ภาพของ “เคยทำ / ทำเรียบร้อยแล้ว”',
-      tenseEn: 'Present Perfect (Have / Has)',
+      pictureTitleTh: 'ภาพของ “เคยทำ / ทำเสร็จแล้ว”',
+      tenseEn: 'Have / Has + ช่อง 3',
       mentalImageTh: 'ประสบการณ์ที่เคยทำ หรือเพิ่งทำเสร็จแล้วผลยังเชื่อมมาถึงตอนนี้',
       formulaShortTh: `${subj.id} ${subj.have} + ช่อง 3 (${subj.have} ${verb.v3})`,
       keywords: ['already (เรียบร้อยแล้ว)', 'ever (เคย)', 'since (ตั้งแต่)'],

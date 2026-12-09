@@ -146,7 +146,7 @@ export function RoadmapView({
         </div>
       </section>
 
-      {/* Spoken Grammar Blueprint Quick-Entry Banner */}
+      {/* Spoken Core Blueprint Quick-Entry Banner */}
       <button
         type="button"
         onClick={onOpenGrammarBlueprint}
@@ -162,11 +162,11 @@ export function RoadmapView({
                 ปูเบสิคแก่นภาษาพูดก่อนไต่ระดับ
               </span>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F3DFCC] text-[#6B4624]">
-                {progress.completedGrammarIds.length}/{GRAMMAR_MODULES.length} แก่น
+                {GRAMMAR_MODULES.filter((m) => progress.completedGrammarIds.includes(m.id)).length}/{GRAMMAR_MODULES.length} แผ่น
               </span>
             </div>
             <p className="text-xs text-[#59665A] mt-0.5 leading-relaxed">
-              Pronouns · What/When/5W1H · -ing vs -ed · can/could/would · have/has & 5 Tenses ที่ใช้พูดจริง 90%
+              กฎเหล็ก 3 ข้อ · Have/Has/Had · อดีต vs อนาคต · Do/Does/Did & Not · ขอร้อง & แนะนำ · Just/If/The/As a
             </p>
           </div>
         </div>
