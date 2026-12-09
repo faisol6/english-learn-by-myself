@@ -93,7 +93,8 @@ export function GrammarBlueprintView({
       (q) => nextAnswers[q.id] === q.correctIndex
     ).length;
 
-    if (allAnswered && correctNow >= 2 && !isModuleCompleted) {
+    const requiredCorrect = Math.max(2, Math.ceil(activeModule.quizzes.length * 0.65));
+    if (allAnswered && correctNow >= requiredCorrect && !isModuleCompleted) {
       onCompleteGrammarModule(activeModule.id, 50);
     }
   };
@@ -257,6 +258,42 @@ export function GrammarBlueprintView({
                       </li>
                     ))}
                   </ul>
+                )}
+
+                {/* Mobile-Friendly Comparison Table */}
+                {row.table && (
+                  <div className="overflow-x-auto rounded-xl border border-[#5D7360]/18 bg-[#F8FAF7]">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="bg-[#E8EFE7] text-[#2F4632]">
+                          {row.table.headers.map((head, hIdx) => (
+                            <th
+                              key={hIdx}
+                              className="px-3 py-2 font-bold border-b border-[#5D7360]/15 whitespace-nowrap"
+                            >
+                              {head}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#5D7360]/12">
+                        {row.table.rows.map((cells, rIdx) => (
+                          <tr key={rIdx} className="hover:bg-white/70">
+                            {cells.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-3 py-2 text-[#334034] leading-snug align-top ${
+                                  cIdx === 0 ? 'font-semibold whitespace-nowrap' : ''
+                                }`}
+                              >
+                                {renderHighlightedText(cell)}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
 
                 {/* Main Audio Example Box */}

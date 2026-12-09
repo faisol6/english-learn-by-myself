@@ -156,6 +156,10 @@ export interface GrammarRuleRow {
   meaningTh: string;
   whenToUseTh: string;
   bullets?: string[];
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
   exampleEn: string;
   exampleTh: string;
   rightExample?: string;

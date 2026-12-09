@@ -166,7 +166,7 @@ export function RoadmapView({
               </span>
             </div>
             <p className="text-xs text-[#59665A] mt-0.5 leading-relaxed">
-              กฎเหล็ก 3 ข้อ · Have/Has/Had · อดีต vs อนาคต · Do/Does/Did & Not · ขอร้อง & แนะนำ · Just/If/The/As a · There is/-ing-ed · Be/Have been/In-On-At
+              กฎเหล็ก 3 ข้อ · Have/Still/Yet · อดีต vs อนาคต · Do/Not · ขอร้อง & แนะนำ · Just/If/Since · There is/To-For · Be/Have been/In-On-At
             </p>
           </div>
         </div>

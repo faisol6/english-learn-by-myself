@@ -105,58 +105,70 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
   // ==================== แก่นที่ 2 ====================
   {
     id: 'core-2-have-has-had',
-    badge: 'แก่นที่ 2 · หยุดแปลว่า "มี" อย่างเดียว',
-    shortTabLabel: '2. Have / Has / Had',
-    title: 'Have, Has, Had in Real Life',
-    titleTh: 'กลุ่ม `Have / Has / Had` ("มี" vs "ทำมาแล้ว/เสร็จแล้ว")',
+    badge: 'แก่นที่ 2 · อัปเดตงาน Standup คล่องปรื๋อ',
+    shortTabLabel: '2. Have / Still / Yet',
+    title: 'Have, Has, Had + Still, Already, Yet',
+    titleTh: 'กลุ่ม `Have / Has / Had` ("มี" vs "ทำแล้ว") + `Still / Already / Yet`',
     whyNeededTh:
-      'หลายคนเห็น `have` แล้วแปลว่า "มี" ตลอด จนงงเวลาฝรั่งพูดว่า "I have finished" — แค่ดู "สิ่งที่ตามหลัง" คุณจะแยกออกในเสี้ยววินาทีและรายงานสถานะงานได้คมเหมือนเจ้าของภาษา',
+      'หลายคนเห็น `have` แล้วแปลว่า "มี" ตลอด จนงงเวลาฝรั่งพูดว่า "I have finished" — แค่ดู "สิ่งที่ตามหลัง" และเติม `still / already / yet` คุณจะรายงานสถานะงาน Daily Standup ได้คมเหมือนเจ้าของภาษา',
     quickFormulaTh:
-      'อย่าแปลว่า "มี" เสมอไป! ให้ดูคำที่ตามหลัง: ตามด้วย "สิ่งของ/ปัญหา" = **มี** | ตามด้วย "การกระทำ (ช่อง 3)" = **เคย... / ทำมาแล้ว / เสร็จแล้ว**',
+      'อย่าแปล `have` ว่า "มี" เสมอไป! ดูคำที่ตามหลัง: ตามด้วย "สิ่งของ/ปัญหา" = **มี** | ตามด้วย "การกระทำ (ช่อง 3)" = **เคย... / ทำมาแล้ว / เสร็จแล้ว** และใช้ `still / already / yet` อัปเดตสถานะงาน',
     rows: [
       {
-        form: '2.1 ร่างที่ 1 ตามด้วยสิ่งของ/ปัญหา = แปลว่า "มี"',
-        meaningTh: 'มีของ มีประชุม มีบั๊ก มีปัญหา',
+        form: '2.1 แยก 2 ร่างของ `Have / Has / Had` (ดูแค่คำที่ตามหลัง)',
+        meaningTh: 'ดูคำที่ตามหลัง 1 วิ รู้ทันทีว่าแปลว่า "มี" หรือ "ทำมาแล้ว/เสร็จแล้ว"',
         whenToUseTh:
-          'ถ้าข้างหลัง `have / has / had` เป็นสิ่งของ เวลา ปัญหา หรือเหตุการณ์ จะแปลตรงตัวว่า "มี" แยกใช้ตามเวลาและจำนวนคนดังนี้:',
+          'ความหมายของแก๊งนี้ขึ้นอยู่กับคำที่วางต่อท้าย และเลือกตัวใช้ตามตารางด้านล่างได้เลย:',
         bullets: [
-          '`have` = ปัจจุบัน ใช้กับ `I`, `You`, `We`, `They` (หลายคน)',
-          '`has` = ปัจจุบัน ใช้กับ `He`, `She`, `It`, `The app` (1 คน/1 ชิ้น ลงท้ายด้วย `s`)',
-          '`had` = อดีต ใช้ได้กับทุกตัวเลย ง่ายสุดไม่ต้องแยก!',
+          '**ร่าง 1** ตามด้วยสิ่งของ/คน/ปัญหา = **มี**: *"I have a bug. / The app has a problem. / I had a meeting yesterday."* (ผมมีบั๊ก / แอปมีปัญหา / เมื่อวานผมมีประชุม)',
+          '**ร่าง 2** ตามด้วยการกระทำ (ช่อง 3) = **เคย... / ทำมาแล้ว (ยังมีผลถึงตอนนี้)**: *"I have worked here for 3 years. / I have finished the task."* (ทำงานที่นี่มา 3 ปีแล้ว ตอนนี้ยังทำอยู่ / ทำงานเสร็จแล้ว พร้อมส่งตอนนี้เลย)',
         ],
-        exampleEn: 'I have a bug. The app has a problem. I had a meeting yesterday.',
-        exampleTh: 'ผมมีบั๊ก แอปมีปัญหา เมื่อวานผมมีประชุม',
-        rightExample: 'The app has a problem. / I had a meeting yesterday.',
-        wrongExample: 'The app have a problem. / I has a meeting yesterday.',
-        nativeNoteTh: 'เคล็ดลับจำ: ปัจจุบันคนเดียวใช้ `has` (ลงท้าย s) ส่วนเรื่องเมื่อวานโยน `had` ใส่ได้ทุกตัว',
+        table: {
+          headers: ['คำที่ใช้', 'ช่วงเวลา', 'ใช้กับใคร'],
+          rows: [
+            ['`have`', 'ปัจจุบัน', '`I`, `You`, `We`, `They` (หลายคน)'],
+            ['`has`', 'ปัจจุบัน', '`He`, `She`, `It`, `The app` (1 คน/1 ชิ้น ลงท้าย `s`)'],
+            ['`had`', 'อดีต (จบแล้ว)', 'ใช้ได้กับทุกตัวเลย! ง่ายสุดไม่ต้องแยก'],
+          ],
+        },
+        exampleEn: 'The app has a problem, so I had a meeting yesterday. Now I have finished the fix.',
+        exampleTh: 'แอปมีปัญหา เมื่อวานผมเลยมีประชุม ตอนนี้ผมแก้เสร็จเรียบร้อยแล้ว',
+        rightExample: 'The app has a problem. / I have finished the task. / I had a meeting yesterday.',
+        wrongExample: 'The app have a problem. / I have work here for 3 years.',
+        nativeNoteTh: 'เวลาพูดจริงฝรั่งมักย่อ `I have` เป็น `I\'ve` เช่น *"I\'ve finished the task."* ฟังดูลื่นและเป็นธรรมชาติมาก',
       },
       {
-        form: '2.2 ร่างที่ 2 ตามด้วยการกระทำ = แปลว่า "ทำมาแล้ว / เสร็จแล้ว (มีผลถึงตอนนี้)"',
-        meaningTh: 'ไม่ได้แปลว่า "มี" แต่แปลว่า "ทำมาแล้ว / ทำเสร็จพร้อมส่งตอนนี้เลย"',
-        whenToUseTh:
-          'เมื่อตามหลังด้วยคำบอกการกระทำ (ช่อง 3 เช่น `worked`, `finished`, `fixed`, `been`) อารมณ์ของคำจะเปลี่ยนเป็น "ทำต่อเนื่องมาจนถึงตอนนี้" หรือ "เพิ่งทำเสร็จเรียบร้อยพร้อมใช้งานเดี๋ยวนี้"',
-        exampleEn: 'I have worked here for 3 years. I have finished the task.',
-        exampleTh: 'ผมทำงานที่นี่มา 3 ปีแล้ว (ตอนนี้ก็ยังทำอยู่) / ผมทำงานเสร็จแล้ว (พร้อมส่งตอนนี้เลย)',
-        rightExample: 'I have worked here for 3 years. / I have finished the task.',
-        wrongExample: 'I have work here for 3 years. / I finished the task already (ถ้าจะเน้นว่าพร้อมส่งตอนนี้ใช้ have finished คมกว่า)',
-        nativeNoteTh: 'เวลาพูดจริงฝรั่งมักย่อเป็น `I\'ve` เช่น "I\'ve finished the task." ฟังดูลื่นและเป็นธรรมชาติมาก',
-      },
-      {
-        form: '2.3 เทียบสถานะงาน 4 แบบ (ทำไมไม่พูด ❌ `I do finished my work`)',
-        meaningTh: 'เลือกประโยคให้ตรงกับสถานะงานจริงในห้องประชุม Stand-up',
+        form: '2.2 เทียบสถานะงาน (ทำไมไม่พูด ❌ `I do finished my work`)',
+        meaningTh: 'เลือกประโยคให้ตรงกับสถานะงานจริงในห้องประชุม Standup',
         whenToUseTh:
           'ประโยคบอกเล่าธรรมดาห้ามใส่ `do` เข้ามาแทรกเด็ดขาด ให้เลือกหยิบใช้ตามสถานะงานจริง 4 แบบนี้:',
         bullets: [
-          'กำลังทำอยู่ตอนนี้: `I am working.` (หรือ `I am doing my work.`)',
-          'ทำเสร็จแล้ว ณ ตอนนี้ (พร้อมส่ง): `I have finished my work.`',
-          'ทำเสร็จเป็นปกติทุกวัน: `I finish my work at 5 PM.`',
-          'ทำเสร็จไปแล้วเมื่อวาน (จบแล้วในอดีต): `I finished my work yesterday.`',
+          'กำลังทำอยู่ตอนนี้: *"I am working."* (หรือ *"I am doing my work."*)',
+          'ทำเสร็จแล้ว ณ ตอนนี้ (พร้อมส่ง): *"I have finished my work."*',
+          'ทำเสร็จเป็นปกติทุกวัน: *"I finish my work at 5 PM."*',
+          'ทำเสร็จไปแล้วเมื่อวาน (จบแล้วในอดีต): *"I finished my work yesterday."*',
         ],
         exampleEn: 'I am working on the API now, and I have finished the login page.',
         exampleTh: 'ตอนนี้ผมกำลังทำ API อยู่ ส่วนหน้าล็อกอินผมทำเสร็จเรียบร้อยแล้วครับ',
         rightExample: 'I have finished my work. / I finished my work yesterday.',
         wrongExample: 'I do finished my work. / I am finish my work.',
         nativeNoteTh: 'จำไว้ให้ขึ้นใจ: ประโยคบอกเล่าธรรมดาไม่ต้องเรียก `do` มาช่วย ให้ใช้ `do` เฉพาะตอนถามหรือปฏิเสธ',
+      },
+      {
+        form: '2.3 อัปเดตงานรายวันด้วย `Still / Already / Yet`',
+        meaningTh: '3 คำจิ๋วที่ทำให้การอัปเดตงานใน Daily Standup ชัดเจนใน 1 ประโยค',
+        whenToUseTh:
+          'เลือก 3 คำนี้ให้ตรงกับความคืบหน้าของงานที่กำลังถืออยู่:',
+        bullets: [
+          '`Still` (ยังทำค้างอยู่): *"I\'m still working on it."* (ผมยังทำอันนี้อยู่เลย)',
+          '`Already` (ทำเสร็จไปแล้ว): *"I already fixed it."* (ผมแก้ไปเรียบร้อยแล้ว)',
+          '`Yet` (ยัง...เลย — วางท้ายประโยคปฏิเสธหรือคำถามเท่านั้น): *"I haven\'t tested it yet. / Did you fix it yet?"* (ผมยังไม่ได้เทสต์เลย / แก้ไปหรือยัง?)',
+        ],
+        exampleEn: "I already fixed the bug, but I haven't tested it yet — I'm still working on it.",
+        exampleTh: 'ผมแก้บั๊กไปเรียบร้อยแล้ว แต่ยังไม่ได้เทสต์เลย ตอนนี้ยังทำค้างอยู่ครับ',
+        rightExample: "I'm still working on it. / I already fixed it. / I haven't tested it yet.",
+        wrongExample: "I yet haven't tested it. / I am already working on it yet.",
+        nativeNoteTh: 'จำตำแหน่งง่ายๆ: `still` กับ `already` อยู่กลางประโยค ส่วน `yet` วิ่งไปอยู่ **ท้ายสุด** ของประโยคปฏิเสธหรือคำถามเสมอ!',
       },
     ],
     quizzes: [
@@ -180,6 +192,15 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
       {
         id: 'q-c2-3',
+        promptTh: 'อัปเดตใน Daily Standup ว่า "ผมยังไม่ได้เทสต์มันเลย" (วางท้ายประโยคปฏิเสธ)',
+        sentenceWithBlank: "I haven't tested the new build ___.",
+        options: ['still', 'already', 'yet'],
+        correctIndex: 2,
+        explanationTh:
+          '`yet` วางไว้ท้ายประโยคปฏิเสธหรือคำถามเพื่อบอกว่า "ยัง...เลย" หรือ "...หรือยัง?" → `I haven\'t tested it yet.`',
+      },
+      {
+        id: 'q-c2-4',
         promptTh: 'จะเล่าให้เพื่อนฟังว่า "เมื่อวานผมมีประชุมยาวมาก"',
         sentenceWithBlank: 'I ___ a really long meeting yesterday.',
         options: ['has', 'have', 'had'],
@@ -190,16 +211,16 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
     ],
     speakingPractice: [
       {
-        text: "I have worked here for three years, and I've just finished the new feature.",
-        spokenCue: "I've WORKED here for THREE years, an' I've just FI-nished the new FEA-ture.",
-        meaningTh: 'ผมทำงานที่นี่มา 3 ปีแล้ว และผมเพิ่งทำฟีเจอร์ใหม่เสร็จเรียบร้อยครับ',
-        tipTh: 'ลองพูดแบบย่อ `I\'ve` ให้ไหลต่อเนื่อง จะฟังเหมือนเจ้าของภาษาคุยในทีมเทคจริงๆ',
+        text: "I already fixed the bug, but I haven't tested it on iOS yet — I'm still working on it.",
+        spokenCue: "I al-RE-dy FIXED the BUG, bu-dI HA-vn't TES-te-dit on iOS YET — I'm STILL WORK-ing on-it.",
+        meaningTh: 'ผมแก้บั๊กไปเรียบร้อยแล้ว แต่ยังไม่ได้เทสต์บน iOS เลย ตอนนี้ยังทำอยู่ครับ',
+        tipTh: 'ฝึกใช้ครบทั้ง 3 ตัว (`already`, `yet`, `still`) ในประโยคอัปเดต Daily Standup จริง!',
       },
       {
-        text: 'We had a quick meeting yesterday because the app has a small login issue.',
-        spokenCue: 'We ha-da QUICK MEE-ting YES-ter-day be-CAUSE the APP ha-za small LO-gin I-ssue.',
-        meaningTh: 'เมื่อวานเราประชุมสั้นๆ กันเพราะแอปมีปัญหาล็อกอินนิดหน่อย',
-        tipTh: 'สังเกตการสลับอดีต (`had` เมื่อวาน) กับปัจจุบัน (`has` แอป 1 แอปที่ยังมีปัญหาอยู่)',
+        text: "I've worked here for three years, and we had a quick meeting yesterday about the login issue.",
+        spokenCue: "I've WORKED here for THREE years, an' we ha-da QUICK MEE-ting YES-ter-day a-BOUT the LO-gin I-ssue.",
+        meaningTh: 'ผมทำงานที่นี่มา 3 ปีแล้ว และเมื่อวานเรามีประชุมสั้นๆ กันเรื่องปัญหาล็อกอินครับ',
+        tipTh: 'สังเกต `I\'ve worked` (ทำมาถึงตอนนี้) คู่กับ `had` (มีประชุมเมื่อวาน)',
       },
     ],
   },
@@ -316,20 +337,27 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       '`do/does/did` (ร่างตัวช่วย) ไม่มีคำแปล แค่มายืนหน้าประโยคเพื่อส่งสัญญาณว่า "กำลังจะถามนะ" | แยก `not` กับ `don\'t`: ถ้ามี `is/am/are/can/will/have` อยู่แล้วแปะ `not` ได้เลย ถ้าเป็นการกระทำล้วนๆ ค่อยเรียก `don\'t`',
     rows: [
       {
-        form: '4.1 ทำไมต้องมี `do / does / did` และใช้กับใคร',
-        meaningTh: 'แก๊งตัวช่วยที่มาตั้งคำถามและปฏิเสธแทนคำการกระทำทั่วไป',
+        form: '4.1 2 หน้าที่ของ `do / does / did` และตารางเลือกใช้',
+        meaningTh: 'ร่างกริยาหลัก (แปลว่า "ทำ") vs ร่างตัวช่วย (มาตั้งคำถามและปฏิเสธแทน)',
         whenToUseTh:
-          'เพราะคำกริยาทั่วไป (`know`, `work`, `like`) ย้ายไปยืนหน้าสุดเพื่อถามเองไม่ได้ และแปะ `not` เองไม่ได้ ฝรั่งเลยส่งแก๊ง `do` มาทำหน้าที่แทน:',
+          'แก๊ง `do / does / did` มีแค่ 2 หน้าที่นี้ แยกออกแล้วจะไม่งงอีกเลย:',
         bullets: [
-          'ปัจจุบัน (`I`, `You`, `We`, `They`): ถาม `Do` / ปฏิเสธ `Don\'t` → *"Do you understand? / I don\'t know."*',
-          'ปัจจุบัน (`He`, `She`, `It` คนเดียวลงท้ายด้วย `s`): ถาม `Does` / ปฏิเสธ `Doesn\'t` → *"It doesn\'t work."*',
-          'อดีต (ใช้ได้ทุกตัว): ถาม `Did` / ปฏิเสธ `Didn\'t` → *"Did you fix it? / I didn\'t see the message."*',
+          '**หน้าที่ 1 กริยาหลัก (แปลว่า "ทำ")**: *"I do my work. / I did it."* (ผมทำงานของผม / ผมทำมันเอง)',
+          '**หน้าที่ 2 ตัวช่วย (ไม่มีความหมาย)**: กริยาทั่วไป (`know`, `work`, `like`) ย้ายไปยืนหน้าสุดเพื่อถามเองไม่ได้ และแปะ `not` เองไม่ได้ ฝรั่งเลยส่งแก๊ง `do` มาทำหน้าที่แทน',
         ],
-        exampleEn: "Do you understand? It doesn't work, and I didn't see the message.",
-        exampleTh: 'คุณเข้าใจไหม? มันไม่เวิร์ก และผมไม่เห็นข้อความเมื่อกี้เลย',
+        table: {
+          headers: ['เวลา / ประธาน', 'คำถาม', 'ปฏิเสธ', 'ตัวอย่าง'],
+          rows: [
+            ['ปัจจุบัน (`I, You, We, They`)', '`Do`', '`Don\'t`', '*"Do you understand? / I don\'t know."*'],
+            ['ปัจจุบัน (`He, She, It` 1 คน)', '`Does`', '`Doesn\'t`', '*"It doesn\'t work."*'],
+            ['อดีต (ใช้ได้ทุกตัว)', '`Did`', '`Didn\'t`', '*"Did you fix it? / I didn\'t see the message."*'],
+          ],
+        },
+        exampleEn: "Do you understand? I don't know why it doesn't work, and I didn't see the message.",
+        exampleTh: 'คุณเข้าใจไหม? ผมไม่รู้ว่าทำไมมันไม่เวิร์ก และผมไม่เห็นข้อความเมื่อกี้เลย',
         rightExample: "It doesn't work. / I didn't fix it.",
         wrongExample: "It doesn't works. / I didn't fixed it.",
-        nativeNoteTh: 'ย้ำอีกครั้ง: พอมี `does/doesn\'t/did/didn\'t` แล้ว กริยาข้างหลังกลับเป็นร่างเดิมทันที (`work`, `fix`, `see`)',
+        nativeNoteTh: 'ย้ำอีกครั้ง: พอมี `does / doesn\'t / did / didn\'t` แล้ว กริยาข้างหลังกลับเป็นร่างเดิมทันที (`work`, `fix`, `see`)',
       },
       {
         form: '4.2 ตำแหน่งการยืน & ทริคถามความต้องการ (`What do you need?`)',
@@ -422,20 +450,23 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       'ใช้หน้าตาเดิมกับทุกประธาน ไม่ต้องผัน ไม่ต้องเติม `s`! คุยเพื่อน/ทำจริงใช้ `can/will` คุยหัวหน้า/สัมภาษณ์/พูดสมมติให้ซอฟต์ใช้ `could/would` (ตัวสะกดยาวกว่า = ร่างสุภาพ)',
     rows: [
       {
-        form: '5.1 ระดับความเกรงใจและความบังคับทั้ง 6 คำ',
+        form: '5.1 ตารางระดับความเกรงใจและความบังคับทั้ง 6 คำ',
         meaningTh: 'เลือกอารมณ์ของคำให้เป๊ะกับคู่สนทนาทุกสถานการณ์',
         whenToUseTh:
-          'ทั้ง 6 คำนี้วางหน้ากริยาร่างเดิมได้เลยเหมือนกันหมด ต่างกันแค่ "อารมณ์และความเกรงใจ":',
-        bullets: [
-          '`Can` (ทำได้ / ขอแบบกันเอง): *"I can do it. / Can you pass me the ammo?"*',
-          '`Could` (ขอร้องสุภาพ / อาจจะ... เดาไม่ชัวร์): *"Could you review my code? / It could be a bug."*',
-          '`Will` (จะ... เอาจริง/รับปากทันที): *"I will send you the file."*',
-          '`Would` (อยากจะ... คู่ `like` / จะ... สมมติแบบนุ่มนวล): *"I would like to ask... / I would restart the PC first."*',
-          '`Should` (ควรจะ... แนะนำไม่บังคับ): *"We should test it first."*',
-          '`Have to` (ต้อง... จำเป็น/บังคับ ไม่ทำไม่ได้): *"I have to finish this today."*',
-        ],
-        exampleEn: 'Could you review my code? We should test it first because I have to ship it today.',
-        exampleTh: 'รบกวนช่วยรีวิวโค้ดให้หน่อยได้ไหมครับ? เราควรเทสต์มันก่อนเพราะวันนี้ผมต้องส่งงานนี้ให้ได้',
+          'ทั้ง 6 คำนี้วางหน้ากริยาร่างเดิมได้เลยเหมือนกันหมด ไม่ต้องเติม `s` ต่างกันแค่ "อารมณ์และความเกรงใจ":',
+        table: {
+          headers: ['คำ', 'อารมณ์ / ความหมาย', 'ตัวอย่างใช้จริง'],
+          rows: [
+            ['`Can`', 'ทำได้ / ขอแบบกันเอง', '*"I can do it. / Can you help me? / Can you pass me the ammo?"*'],
+            ['`Could`', 'ขอร้องสุภาพ (หัวหน้า/ลูกค้า) / อาจจะ... เดาไม่ชัวร์', '*"Could you review my code? / It could be a bug."*'],
+            ['`Will`', 'จะ... เอาจริง / รับปากทันที', '*"I will send you the file."*'],
+            ['`Would`', 'อยากจะ... (คู่ `like`) / จะ... สมมติแบบนุ่มนวล', '*"I would like to ask... / I would restart the PC first."*'],
+            ['`Should`', 'ควรจะ... แนะนำไม่บังคับ', '*"We should test it first."*'],
+            ['`Have to`', 'ต้อง... จำเป็น/บังคับ ไม่ทำไม่ได้', '*"I have to finish this today."*'],
+          ],
+        },
+        exampleEn: 'Could you review my code? We should test it first because I have to finish this today.',
+        exampleTh: 'รบกวนช่วยรีวิวโค้ดให้หน่อยได้ไหมครับ? เราควรเทสต์มันก่อนเพราะวันนี้ผมต้องทำอันนี้ให้เสร็จ',
         rightExample: 'Could you review my code? / We should test it first.',
         wrongExample: 'He cans do it. / She shoulds test it.',
         nativeNoteTh: 'จำทริคตัวสะกด: `Could` ยาวกว่า `Can` = สุภาพกว่า | `Would` ยาวกว่า `Will` = นุ่มนวลกว่า',
@@ -488,12 +519,12 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
       {
         id: 'q-c5-3',
-        promptTh: 'อยากขอให้รุ่นพี่ช่วยรีวิวโค้ดอย่างสุภาพเกรงใจ ควรเลือกคำขึ้นต้นไหน?',
-        sentenceWithBlank: '___ you review my pull request when you have a minute?',
-        options: ['Could', 'Have to', 'Must'],
+        promptTh: 'ตอนสัมภาษณ์งาน อยากขอให้ผู้สัมภาษณ์ทวนคำถามอย่างสุภาพมีมารยาท ควรเลือกคำไหน?',
+        sentenceWithBlank: '___ you repeat that question, please?',
+        options: ['Could', 'Can', 'Have to'],
         correctIndex: 0,
         explanationTh:
-          '`Could` ตัวสะกดยาวกว่า `Can` เป็นร่างสุภาพ เหมาะมากเวลาขอความช่วยเหลือในที่ทำงานครับ',
+          '`Could` ตัวสะกดยาวกว่า `Can` เป็นร่างสุภาพ เหมาะมากตอนสัมภาษณ์งานหรือคุยกับหัวหน้า/ลูกค้าครับ',
       },
     ],
     speakingPractice: [
@@ -516,24 +547,24 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
   {
     id: 'core-6-everyday-connectors',
     badge: 'แก่นที่ 6 · คำสั้นๆ ตัวเชื่อมแบบ Native',
-    shortTabLabel: '6. Just / If / The / As a',
-    title: 'Just, Yours, If, The, Since & As a',
-    titleTh: 'คำสั้นๆ ตัวเชื่อม และประโยคใช้จริง (`Just`, `Yours`, `If`, `The`, `Since`, `As a`)',
+    shortTabLabel: '6. Just / If / Since / As a',
+    title: 'Just, Yours, I/Me, If, The, Since/For & As a',
+    titleTh: 'คำสั้นๆ ตัวเชื่อม และประโยคใช้จริง (`Just`, `Yours`, `I/Me`, `If`, `The`, `Since/For`, `As a`)',
     whyNeededTh:
       'คำสั้นๆ พวกนี้แหละที่โผล่ในเกม ประชุม และชีวิตประจำวันทุก 5 วินาที! แยกความต่างให้ขาดแล้วประโยคของคุณจะกระชับ คม และเป็นธรรมชาติขึ้นทันที',
     quickFormulaTh:
-      '`Just` วางหน้าคำไหนขยายคำนั้น | `If I were you` ใช้ `were` เพื่อย้ำว่าสมมติเอา | `The` = อันนั้นที่รู้กัน | `Since` + เวลา = ตั้งแต่, + เหตุผล = เพราะว่า',
+      '`Just` วางหน้าคำไหนขยายคำนั้น | คนทำวางหน้า (`he/they`) คนโดนทำวางหลัง (`him/them`) | `If I were you` ใช้ `were` เพื่อย้ำว่าสมมติเอา | `The` = อันนั้นที่รู้กัน | `Since` + จุดเริ่มต้น vs `For` + จำนวนเวลา',
     rows: [
       {
-        form: '6.1 `Just` (เพิ่งจะ / แค่), `yours / your` & แยกคนทำ vs คนโดนกระทำ',
+        form: '6.1 `Just`, `yours / your`, เกมเมอร์เช็ก และคำเรียกคนหน้า-หลัง (`I/me`, `he/him`)',
         meaningTh: 'วางหน้าคำไหนขยายคำนั้น + โยนของในเกม + แยก `I / he / they` กับ `me / him / them`',
         whenToUseTh:
           'จำ 4 คู่นี้ไว้ ใช้ได้ทั้งในออฟฟิศและเวลาคุยไมค์เล่นเกมกับเพื่อนต่างชาติ:',
         bullets: [
-          '`Just` หน้าการกระทำ = เพิ่งจะ (*"I just arrived."*) | หน้าสิ่งของ/คำนาม = แค่ (*"It\'s just a test."*)',
+          '`Just` หน้าการกระทำ = เพิ่งจะ (*"I just arrived."*) | หน้าคำนาม = แค่ (*"It\'s just a test."*)',
           '`yours` (มี `s` จบประโยคได้เลย) vs `your` (ไม่มี `s` ต้องมีของต่อท้าย): *"It\'s yours."* vs *"It\'s your phone."*',
-          'แยกคำเรียกคนหน้าประโยค (**คนทำ**: `I`, `he`, `she`, `we`, `they`) vs ท้ายประโยค (**คนโดนกระทำ**: `me`, `him`, `her`, `us`, `them`) — หลังการกระทำหรือหลัง `to / for / with` ต้องใช้กลุ่มท้ายประโยคเสมอ!',
-          'โยนปืนให้เพื่อนในเกม: *"It\'s yours. / Yours. / Grab it."* (เอาไปเลย ของนาย ใช้ได้กับทุกคน) vs *"It\'s just for you."* (อันนี้หามาให้นายคนเดียวเลยนะ เหมาะแซวเพื่อนสนิท)',
+          'โยนปืนให้เพื่อนในเกม: *"It\'s yours. / Yours. / Grab it."* (เอาไปเลย ของนาย ใช้ได้กับทุกคน) vs *"It\'s just for you."* (แยกคำ: `It\'s` มันคือ + `just` แค่/เฉพาะ + `for you` สำหรับคุณ = อันนี้หามาให้นายคนเดียวเลยนะ เหมาะแซวเพื่อนสนิท)',
+          'คำเรียกคนหน้าประโยค (**คนทำ**: `I`, `he`, `she`, `we`, `they`) vs ท้ายประโยค (**คนโดนกระทำ**: `me`, `him`, `her`, `us`, `them`) — หลังการกระทำหรือหลัง `to / for / with` ต้องใช้กลุ่มท้ายประโยคเสมอ!',
         ],
         exampleEn: "I just arrived. Send it to him, tell me if it fails, and ask them — that loot is yours!",
         exampleTh: 'ผมเพิ่งมาถึง ส่งไฟล์ให้เขา บอกผมถ้ามันพัง แล้วลองถามพวกเขาดู ส่วนของดรอปชิ้นนั้นของนายเลย!',
@@ -612,12 +643,21 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
       {
         id: 'q-c6-3',
-        promptTh: 'อยากบอกว่า "เพราะว่า API ล่มอยู่ เราเลยเทสต์ไม่ได้" และเชื่อมแบบโปร',
-        sentenceWithBlank: "___ the API is down, we can't test it right now.",
-        options: ['Since', 'As a', 'Like a'],
-        correctIndex: 0,
+        promptTh: 'อยากบอกเพื่อนร่วมทีมว่า "ส่งไฟล์นี้ไปให้เขาด้วยนะ" (วางหลังคำว่า `to`)',
+        sentenceWithBlank: 'Please send this file to ___ before noon.',
+        options: ['he', 'him', 'his'],
+        correctIndex: 1,
         explanationTh:
-          '`Since` เมื่อตามด้วยเหตุผลจะแปลว่า "เพราะว่า" (ถ้าตามด้วยเวลาอย่าง `since 2019` จะแปลว่า "ตั้งแต่")',
+          'อยู่ท้ายประโยคหลัง `to` (เป็นคนรับ/โดนกระทำ) จึงต้องใช้กลุ่มท้ายประโยคคือ `him` ห้ามใช้ `he` ครับ',
+      },
+      {
+        id: 'q-c6-4',
+        promptTh: 'อยากเล่าตอนสัมภาษณ์งานว่า "ผมทำงานเป็นนักพัฒนามาเป็นเวลา 6 ปีแล้ว" (บอกจำนวนเวลา)',
+        sentenceWithBlank: 'I have worked as a developer ___ 6 years.',
+        options: ['since', 'for', 'as'],
+        correctIndex: 1,
+        explanationTh:
+          '`6 years` คือจำนวนเวลาที่ผ่านไป ใช้ `for` (ถ้าชี้จุดเริ่มต้นอย่าง `2019` หรือ `Monday` ค่อยใช้ `since`)',
       },
     ],
     speakingPractice: [
@@ -639,14 +679,14 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
   // ==================== แก่นที่ 7 ====================
   {
     id: 'core-7-there-feelings-openers',
-    badge: 'แก่นที่ 7 · พูดลื่นไม่สะดุดเหมือน Native',
-    shortTabLabel: '7. There is / -ing-ed / คำเปิด',
-    title: 'There is/are, -ing vs -ed & Openers',
-    titleTh: 'คำว่า "มี" แบบไม่มีเจ้าของ (`There is/are`), ความรู้สึก (`-ing` vs `-ed`) และคำเปิดประโยคให้พูดลื่น',
+    badge: 'แก่นที่ 7 · จุดที่คนไทยแปลตรงตัวแล้วพลาดบ่อย',
+    shortTabLabel: '7. There is / To-For / คำเปิด',
+    title: 'There is/are, -ing/-ed, To/For & Openers',
+    titleTh: 'จุดที่คนไทยแปลตรงตัวแล้วพลาดบ่อย (`There is/are`, `-ing/-ed`, `To/For`, เปรียบเทียบ & คำเปิดประโยค)',
     whyNeededTh:
-      'แก้ 2 จุดที่คนไทยเผลอแปลตรงตัวบ่อยที่สุด (`Have a bug...` กับ `I am tiring`) พร้อมแจก 3 คำเปิดประโยคช่วยซื้อเวลาคิดตอนคุยงานและสัมภาษณ์ให้พูดไหลไม่เดดแอร์ครับ',
+      'แก้ครบทุกจุดที่คนไทยเผลอแปลตรงตัวบ่อยที่สุด (`Have a bug...`, `I am tiring`, `for test`) พร้อมทริคเปรียบเทียบ `a lot of` และ 3 คำเปิดประโยคช่วยซื้อเวลาคิดตอนคุยงานครับ',
     quickFormulaTh:
-      '"มี" แบบไม่มีเจ้าของใช้ `There is / There are` (ห้ามใช้ `Have` ขึ้นต้น) | `-ing` = น่า... (ต้นเหตุ) ส่วน `-ed` = รู้สึก... (ตัวเรา) | ใช้ `Actually / Basically / By the way` แปะหน้าประโยคเพื่อซื้อเวลาคิด',
+      '"มี" แบบไม่มีเจ้าของใช้ `There is/are` | `-ing` = น่า..., `-ed` = รู้สึก... | `to` + การกระทำ vs `for` + สิ่งของ/คน | เยอะทุกอย่างใช้ `a lot of` ตัวเดียวจบ',
     rows: [
       {
         form: '7.1 `There is / There are` vs `Have / Has` ("มี" แบบไม่มีเจ้าของ)',
@@ -664,13 +704,13 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
         nativeNoteTh: 'จุดกันพลาด: ถ้านึกจะพูดว่า "มี...อยู่ใน..." ให้ปากเด้งคำว่า `There is` หรือ `There are` ออกมาอัตโนมัติเลยครับ',
       },
       {
-        form: '7.2 `-ing` vs `-ed` บอกอารมณ์ (`น่า...` vs `รู้สึก...`)',
+        form: '7.2 `-ing` vs `-ed` บอกความรู้สึก (`น่า...` vs `รู้สึก...`)',
         meaningTh: 'เช็กก่อนพูด 1 วิ จะได้ไม่เผลอชมตัวเองว่าน่ารำคาญ!',
         whenToUseTh:
           'จำคู่ความรู้สึกนี้ไว้ใช้ได้ทุกสถานการณ์ ทั้งเล่าเรื่องงาน ประชุม และดูหนัง/เล่นเกม:',
         bullets: [
-          'ลงท้าย `-ing` = **น่า...** (อธิบายสิ่งของ ปัญหา หรือเหตุการณ์ที่เป็นต้นเหตุ): *"This error is confusing. / That meeting was tiring."*',
-          'ลงท้าย `-ed` = **รู้สึก...** (อธิบายความรู้สึกข้างในตัวเรา): *"I am confused. / I am tired."*',
+          'ลงท้าย `-ing` = **น่า...** (ตัวต้นเหตุ เช่น สิ่งของ ปัญหา หรือเหตุการณ์): *"This error is confusing. / That meeting was tiring."*',
+          'ลงท้าย `-ed` = **รู้สึก...** (ความรู้สึกข้างในตัวเรา): *"I am confused. / I am tired."*',
         ],
         exampleEn: 'This error is confusing, so I am a bit confused. That meeting was tiring, and I am tired.',
         exampleTh: 'เออเรอร์นี้น่างงมาก ผมเลยแอบงงนิดหน่อย ประชุมนั้นก็น่าเหนื่อย ตอนนี้ผมรู้สึกเหนื่อยเลย',
@@ -679,35 +719,36 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
         nativeNoteTh: 'เคล็ดลับจำ: ถ้าขึ้นต้นด้วย `I am ...` เพื่อบอกความรู้สึกตัวเอง แทบทั้งหมดลงท้ายด้วย `-ed` (`tired`, `confused`, `bored`, `excited`)',
       },
       {
-        form: '7.3 คำเปิดประโยคซื้อเวลาคิดตอนคุยงาน & สัมภาษณ์',
+        form: '7.3 `To` vs `For` (เพื่อ... / สำหรับ...) & เปรียบเทียบ + คำว่า "เยอะ" แบบกันตาย',
+        meaningTh: 'หยุดพูด `for test` + เทียบข้อดีข้อเสียในประชุม + ใช้ `a lot of` ตัวเดียวจบ',
+        whenToUseTh:
+          '3 จุดกันตายที่โผล่แทบทุกครั้งเวลาอธิบายเครื่องมือและเสนอไอเดียในทีม Tech:',
+        bullets: [
+          '`to` + การกระทำร่างเดิม vs `for` + สิ่งของ/คน: *"I use this tool to test the API. / It\'s for you."*',
+          'เปรียบเทียบ: คำสั้นเติม `-er` (*`faster`*, *`easier`*), คำยาวใส่ `more` ข้างหน้า (*`more stable`*), คำพิเศษ `better` (ดีกว่า) / `worse` (แย่กว่า) → *"This way is faster. / Next.js is better for this."*',
+          'คำว่า "เยอะ" แบบไม่สับสน `much / many`: ใช้ **`a lot of`** ตัวเดียวจบ ใช้ได้กับทุกอย่าง → *"a lot of bugs / a lot of work / a lot of time"*',
+        ],
+        exampleEn: 'I use this tool to test the API. This way is faster, Next.js is better for this, and it saves a lot of time.',
+        exampleTh: 'ผมใช้เครื่องมือนี้เพื่อเทสต์ API วิธีนี้เร็วกว่า Next.js ดีกว่าสำหรับงานนี้ และประหยัดเวลาไปได้เยอะเลย',
+        rightExample: "I use this tool to test the API. / It's for you. / This way is faster. / a lot of bugs / a lot of work",
+        wrongExample: 'I use this tool for test the API. / more good / many work',
+        nativeNoteTh: 'จำให้แม่น: หลัง `to` = การกระทำ (`to test`, `to fix`) · หลัง `for` = คนหรือสิ่งของ (`for you`, `for this project`)',
+      },
+      {
+        form: '7.4 คำเปิดประโยคช่วยซื้อเวลาคิดตอนคุยงาน & สัมภาษณ์',
         meaningTh: 'แปะไว้หน้าประโยค 1 คำ ได้เวลาคิดเพิ่ม 2 วินาทีแถมฟังดูคล่องทันที',
         whenToUseTh:
           'เวลาโดนถามกะทันหันในประชุมหรือสัมภาษณ์ ไม่ต้องนิ่งเงียบ "เอ่อ..." ให้เลือก 3 คำนี้เปิดทางก่อน:',
         bullets: [
-          '`Actually` (จริงๆ แล้ว... ใช้แก้ความเข้าใจหรือบอกความจริง): *"Actually, I already fixed it."*',
-          '`Basically` (สรุปสั้นๆ คือ / หลักๆ ก็คือ... ใช้ย่อยเรื่องยาวให้ง่าย): *"Basically, the server is down."*',
-          '`By the way` (เอ้อ ว่าแต่... ใช้เปลี่ยนเรื่องอย่างเนียนๆ): *"By the way, did you check my message?"*',
+          '`Actually` (จริงๆ แล้ว...): *"Actually, I already fixed it."*',
+          '`Basically` (สรุปสั้นๆ คือ / หลักๆ ก็คือ...): *"Basically, the server is down."*',
+          '`By the way` (เอ้อ ว่าแต่... ใช้เปลี่ยนเรื่องคุย): *"By the way, did you check my message?"*',
         ],
         exampleEn: 'Actually, I already fixed it. Basically, the server was down. By the way, did you check my message?',
         exampleTh: 'จริงๆ แล้วผมแก้มันไปแล้วนะ หลักๆ ก็คือเซิร์ฟเวอร์มันล่ม เอ้อ ว่าแต่คุณได้เช็กข้อความผมหรือยัง?',
         rightExample: 'Actually, I already fixed it. / Basically, the server is down. / By the way, did you check my message?',
         wrongExample: 'Umm... server down... (เงียบเดดแอร์แล้วโยนคำสั้นๆ ห้วนๆ)',
         nativeNoteTh: 'ในที่ทำงานและสัมภาษณ์งาน `Basically,` กับ `Actually,` คือคำคู่บุญของสาย Tech ทั่วโลก ฝึกใช้ให้ติดปากได้เลย',
-      },
-      {
-        form: '7.4 เปรียบเทียบ (`-er` / `more` / `better`) + คำว่า "เยอะ" แบบกันตาย (`a lot of`)',
-        meaningTh: 'เทียบข้อดีข้อเสียในประชุมได้ทันที และหยุดสับสน `much` กับ `many` ตลอดกาล',
-        whenToUseTh:
-          '2 ทริคกันตายที่ช่วยให้คุณเสนอไอเดียและเล่าปริมาณงานได้ลื่นโดยไม่ต้องหยุดคิดเรื่องกฎนับได้/นับไม่ได้:',
-        bullets: [
-          'เปรียบเทียบให้เร็วกว่า/ดีกว่า: คำสั้นเติม `-er` (*`faster` / `easier`*), คำยาวใส่ `more` ข้างหน้า (*`more stable`*), และจำ 2 คำพิเศษคือ `better` (ดีกว่า) / `worse` (แย่กว่า)',
-          'คำว่า "เยอะ" แบบไม่สับสน `much / many`: ใช้ **`a lot of`** ตัวเดียวจบ! ใช้ได้กับทุกอย่างทั้งของนับได้และนับไม่ได้ (*"a lot of bugs / a lot of work / a lot of time"*)',
-        ],
-        exampleEn: 'This way is faster, and Next.js is better for this because it is more stable and saves a lot of time.',
-        exampleTh: 'วิธีนี้เร็วกว่า แล้ว Next.js ก็เหมาะกับงานนี้ดีกว่าเพราะเสถียรกว่าและประหยัดเวลาไปได้เยอะเลย',
-        rightExample: 'This way is faster. / Next.js is better for this. / a lot of bugs / a lot of work / a lot of time',
-        wrongExample: 'more fast / more good / many work / much bugs',
-        nativeNoteTh: 'จำทริคกันตาย: ถ้านึกไม่ออกว่าใช้ `much` หรือ `many` โยน `a lot of` ใส่ไปเลย ถูก 100% ทั้งภาษาพูดและคุยงานครับ',
       },
     ],
     quizzes: [
@@ -722,7 +763,7 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
       {
         id: 'q-c7-2',
-        promptTh: 'อ่านเอกสาร API แล้วงง อยากบอกว่า "เอกสารนี้น่างงมาก แต่ผมเองที่รู้สึกงง"',
+        promptTh: 'อ่านเอกสาร API แล้วงง อยากบอกว่า "ข้อความเออเรอร์นี้น่างงมาก ผมเลยรู้สึกงง"',
         sentenceWithBlank: 'This error message is really ___, so I am ___.',
         options: ['confused / confusing', 'confusing / confused', 'confusing / confusing'],
         correctIndex: 1,
@@ -731,6 +772,15 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
       {
         id: 'q-c7-3',
+        promptTh: 'อยากอธิบายในห้องประชุมว่า "ผมใช้เครื่องมือนี้เพื่อเทสต์ API" (ตามด้วยกริยา `test`)',
+        sentenceWithBlank: 'I use this tool ___ the API.',
+        options: ['for test', 'to test', 'for testing it to'],
+        correctIndex: 1,
+        explanationTh:
+          'ตามด้วย "การกระทำร่างเดิม" (`test`) ต้องใช้ `to` เสมอ → `I use this tool to test the API.` (ส่วน `for` ใช้ตามด้วยสิ่งของหรือคน เช่น `for you`)',
+      },
+      {
+        id: 'q-c7-4',
         promptTh: 'คุยเรื่องงานจบแล้ว แต่อยากเปลี่ยนเรื่องไปถามว่า "เอ้อ ว่าแต่ คุณได้เช็กข้อความผมหรือยัง?"',
         sentenceWithBlank: '___, did you check my message earlier?',
         options: ['Basically', 'By the way', 'Actually'],
@@ -741,16 +791,16 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
     ],
     speakingPractice: [
       {
-        text: 'Actually, there is a small bug in the API, and this error message is really confusing.',
-        spokenCue: "AC-tual-ly, there'z-a small BUG in the A-P-I, an' this E-rror ME-ssage iz REAL-ly con-FU-zing.",
-        meaningTh: 'จริงๆ แล้วมีบั๊กเล็กๆ อยู่ใน API แล้วก็ข้อความเออเรอร์นี้น่างงมากเลยครับ',
-        tipTh: 'ฝึกเปิดด้วย `Actually,` แล้วเชื่อม `there is a` เป็น `there\'z-a` ให้ลื่นไหล',
+        text: 'Actually, there is a bug in the API, so I use this tool to test it — this way is faster.',
+        spokenCue: "AC-tual-ly, there'z-a BUG in the A-P-I, so I use this TOOL to TES-tit — this way iz FAS-ter.",
+        meaningTh: 'จริงๆ แล้วมีบั๊กอยู่ใน API ผมเลยใช้เครื่องมือนี้เพื่อเทสต์มัน วิธีนี้เร็วกว่าเยอะ',
+        tipTh: 'รวมจุดกันพลาดครบใน 1 ประโยค: `Actually`, `there is`, `to test` และ `faster`',
       },
       {
-        text: 'Basically, the server is down right now. By the way, I am really tired after that tiring meeting.',
-        spokenCue: 'BA-si-cally, the SER-ver iz DOWN right now. By the WAY, I\'m REAL-ly TIRED af-ter that TI-ring MEE-ting.',
-        meaningTh: 'หลักๆ ก็คือตอนนี้เซิร์ฟเวอร์ล่มอยู่ เอ้อ ว่าแต่ผมรู้สึกเหนื่อยมากเลยหลังประชุมที่น่าเหนื่อยรอบนั้น',
-        tipTh: 'สังเกตการแยก `I\'m tired` (ผมรู้สึกเหนื่อย) กับ `tiring meeting` (ประชุมที่น่าเหนื่อย) ให้ชัดในประโยคเดียว',
+        text: 'Basically, the server is down, and we have a lot of work. By the way, that error was really confusing.',
+        spokenCue: 'BA-si-cally, the SER-ver iz DOWN, an’ we ha-va LO-dov WORK. By the WAY, tha-dE-rror wuz REAL-ly con-FU-zing.',
+        meaningTh: 'หลักๆ คือตอนนี้เซิร์ฟเวอร์ล่มและเรามีงานเยอะมาก เอ้อ ว่าแต่เออเรอร์ตัวนั้นน่างงสุดๆ เลย',
+        tipTh: 'ฝึกเชื่อม `a lot of` เป็น `a LO-dov` และเน้น `con-FU-zing` (ต้นเหตุที่ทำให้งง)',
       },
     ],
   },
@@ -819,11 +869,14 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
         meaningTh: 'จำภาพ 3 ชั้นเหมือนกรวย ไม่ต้องมานั่งท่องจำทีละคำ',
         whenToUseTh:
           'เรียงจากภาพใหญ่ที่สุดลงมาหาจุดที่เป๊ะที่สุด:',
-        bullets: [
-          '`In` (กว้างๆ = ปี, เดือน, เมือง, ประเทศ): *"in 2026 / in May / in Thailand"*',
-          '`On` (กลางๆ = วัน, วันที่, บนแอป/หน้าจอ): *"on Monday / on Zoom / on Discord"*',
-          '`At` (จุดเป๊ะๆ = เวลา, สถานที่เฉพาะ): *"at 10 AM / at home / at the office"*',
-        ],
+        table: {
+          headers: ['คำ', 'ขนาดกรอบ', 'ใช้กับอะไร', 'ตัวอย่าง'],
+          rows: [
+            ['`In`', 'กว้างๆ', 'ปี, เดือน, เมือง, ประเทศ', '*"in 2026 / in May / in Thailand"*'],
+            ['`On`', 'กลางๆ', 'วัน, วันที่, บนแอป/หน้าจอ', '*"on Monday / on Zoom / on Discord"*'],
+            ['`At`', 'จุดเป๊ะๆ', 'เวลา, สถานที่เฉพาะ', '*"at 10 AM / at home / at the office"*'],
+          ],
+        },
         exampleEn: "Let's meet on Discord at 9 PM, and we have a team sync on Monday at 10 AM.",
         exampleTh: 'เจอกันในดิสคอร์ดตอน 3 ทุ่มนะ แล้วเรามีประชุมทีมวันจันทร์ตอน 10 โมงเช้า',
         rightExample: "Let's meet on Discord at 9 PM. / See you on Monday at 10 AM.",
