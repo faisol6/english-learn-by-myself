@@ -634,4 +634,108 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
     ],
   },
+
+  // ==================== แก่นที่ 7 ====================
+  {
+    id: 'core-7-there-feelings-openers',
+    badge: 'แก่นที่ 7 · พูดลื่นไม่สะดุดเหมือน Native',
+    shortTabLabel: '7. There is / -ing-ed / คำเปิด',
+    title: 'There is/are, -ing vs -ed & Openers',
+    titleTh: 'คำว่า "มี" แบบไม่มีเจ้าของ (`There is/are`), ความรู้สึก (`-ing` vs `-ed`) และคำเปิดประโยคให้พูดลื่น',
+    whyNeededTh:
+      'แก้ 2 จุดที่คนไทยเผลอแปลตรงตัวบ่อยที่สุด (`Have a bug...` กับ `I am tiring`) พร้อมแจก 3 คำเปิดประโยคช่วยซื้อเวลาคิดตอนคุยงานและสัมภาษณ์ให้พูดไหลไม่เดดแอร์ครับ',
+    quickFormulaTh:
+      '"มี" แบบไม่มีเจ้าของใช้ `There is / There are` (ห้ามใช้ `Have` ขึ้นต้น) | `-ing` = น่า... (ต้นเหตุ) ส่วน `-ed` = รู้สึก... (ตัวเรา) | ใช้ `Actually / Basically / By the way` แปะหน้าประโยคเพื่อซื้อเวลาคิด',
+    rows: [
+      {
+        form: '7.1 `There is / There are` vs `Have / Has` ("มี" แบบไม่มีเจ้าของ)',
+        meaningTh: 'แยกให้ขาดระหว่าง "ใครมีอะไร" กับ "มีสิ่งนี้อยู่ตรงนั้น"',
+        whenToUseTh:
+          'ภาษาไทยใช้คำว่า "มี" ขึ้นต้นประโยคได้เลย แต่ภาษาอังกฤษห้ามขึ้นต้นประโยคบอกเล่าด้วย `Have` เด็ดขาด ให้ดูว่ามีเจ้าของหรือเปล่า:',
+        bullets: [
+          'มีเจ้าของชัดเจน → ใช้ `have / has`: *"I have a bug. / The app has a bug."*',
+          'ไม่มีเจ้าของ (แค่อยากบอกว่ามีสิ่งนี้อยู่ตรงนั้น) → ใช้ `There is` (1 อย่าง) / `There are` (หลายอย่าง): *"There is a bug in the API. / There are two issues."*',
+        ],
+        exampleEn: 'There is a bug in the API, and there are two issues on the login page.',
+        exampleTh: 'มีบั๊กตัวนึงอยู่ใน API แล้วก็มีอีกสองปัญหาบนหน้าล็อกอินครับ',
+        rightExample: 'There is a bug in the API. / There are two issues.',
+        wrongExample: 'Have a bug in the API. / Have two issues.',
+        nativeNoteTh: 'จุดกันพลาด: ถ้านึกจะพูดว่า "มี...อยู่ใน..." ให้ปากเด้งคำว่า `There is` หรือ `There are` ออกมาอัตโนมัติเลยครับ',
+      },
+      {
+        form: '7.2 `-ing` vs `-ed` บอกอารมณ์ (`น่า...` vs `รู้สึก...`)',
+        meaningTh: 'เช็กก่อนพูด 1 วิ จะได้ไม่เผลอชมตัวเองว่าน่ารำคาญ!',
+        whenToUseTh:
+          'จำคู่ความรู้สึกนี้ไว้ใช้ได้ทุกสถานการณ์ ทั้งเล่าเรื่องงาน ประชุม และดูหนัง/เล่นเกม:',
+        bullets: [
+          'ลงท้าย `-ing` = **น่า...** (อธิบายสิ่งของ ปัญหา หรือเหตุการณ์ที่เป็นต้นเหตุ): *"This error is confusing. / That meeting was tiring."*',
+          'ลงท้าย `-ed` = **รู้สึก...** (อธิบายความรู้สึกข้างในตัวเรา): *"I am confused. / I am tired."*',
+        ],
+        exampleEn: 'This error is confusing, so I am a bit confused. That meeting was tiring, and I am tired.',
+        exampleTh: 'เออเรอร์นี้น่างงมาก ผมเลยแอบงงนิดหน่อย ประชุมนั้นก็น่าเหนื่อย ตอนนี้ผมรู้สึกเหนื่อยเลย',
+        rightExample: 'This error is confusing. / I am confused. / I am tired.',
+        wrongExample: 'I am tiring. (= ผมเป็นคนน่ารำคาญ/ทำให้คนอื่นเหนื่อย!) / This error is confused.',
+        nativeNoteTh: 'เคล็ดลับจำ: ถ้าขึ้นต้นด้วย `I am ...` เพื่อบอกความรู้สึกตัวเอง แทบทั้งหมดลงท้ายด้วย `-ed` (`tired`, `confused`, `bored`, `excited`)',
+      },
+      {
+        form: '7.3 คำเปิดประโยคซื้อเวลาคิดตอนคุยงาน & สัมภาษณ์',
+        meaningTh: 'แปะไว้หน้าประโยค 1 คำ ได้เวลาคิดเพิ่ม 2 วินาทีแถมฟังดูคล่องทันที',
+        whenToUseTh:
+          'เวลาโดนถามกะทันหันในประชุมหรือสัมภาษณ์ ไม่ต้องนิ่งเงียบ "เอ่อ..." ให้เลือก 3 คำนี้เปิดทางก่อน:',
+        bullets: [
+          '`Actually` (จริงๆ แล้ว... ใช้แก้ความเข้าใจหรือบอกความจริง): *"Actually, I already fixed it."*',
+          '`Basically` (สรุปสั้นๆ คือ / หลักๆ ก็คือ... ใช้ย่อยเรื่องยาวให้ง่าย): *"Basically, the server is down."*',
+          '`By the way` (เอ้อ ว่าแต่... ใช้เปลี่ยนเรื่องอย่างเนียนๆ): *"By the way, did you check my message?"*',
+        ],
+        exampleEn: 'Actually, I already fixed it. Basically, the server was down. By the way, did you check my message?',
+        exampleTh: 'จริงๆ แล้วผมแก้มันไปแล้วนะ หลักๆ ก็คือเซิร์ฟเวอร์มันล่ม เอ้อ ว่าแต่คุณได้เช็กข้อความผมหรือยัง?',
+        rightExample: 'Actually, I already fixed it. / Basically, the server is down. / By the way, did you check my message?',
+        wrongExample: 'Umm... server down... (เงียบเดดแอร์แล้วโยนคำสั้นๆ ห้วนๆ)',
+        nativeNoteTh: 'ในที่ทำงานและสัมภาษณ์งาน `Basically,` กับ `Actually,` คือคำคู่บุญของสาย Tech ทั่วโลก ฝึกใช้ให้ติดปากได้เลย',
+      },
+    ],
+    quizzes: [
+      {
+        id: 'q-c7-1',
+        promptTh: 'อยากรายงานทีมว่า "มีบั๊กตัวนึงอยู่ใน API" (บอกแบบไม่มีเจ้าของ)',
+        sentenceWithBlank: '___ a bug in the payment API.',
+        options: ['Have', 'There is', 'There are'],
+        correctIndex: 1,
+        explanationTh:
+          'คำว่า "มี" แบบไม่มีเจ้าของห้ามใช้ `Have` ขึ้นต้น และมีบั๊ก 1 ตัว (`a bug`) จึงต้องใช้ `There is` → `There is a bug in the payment API.`',
+      },
+      {
+        id: 'q-c7-2',
+        promptTh: 'อ่านเอกสาร API แล้วงง อยากบอกว่า "เอกสารนี้น่างงมาก แต่ผมเองที่รู้สึกงง"',
+        sentenceWithBlank: 'This error message is really ___, so I am ___.',
+        options: ['confused / confusing', 'confusing / confused', 'confusing / confusing'],
+        correctIndex: 1,
+        explanationTh:
+          'ต้นเหตุ (`error message`) ลงท้าย `-ing` (`confusing` = น่างง) ส่วนความรู้สึกของเรา (`I am`) ลงท้าย `-ed` (`confused` = รู้สึกงง)',
+      },
+      {
+        id: 'q-c7-3',
+        promptTh: 'คุยเรื่องงานจบแล้ว แต่อยากเปลี่ยนเรื่องไปถามว่า "เอ้อ ว่าแต่ คุณได้เช็กข้อความผมหรือยัง?"',
+        sentenceWithBlank: '___, did you check my message earlier?',
+        options: ['Basically', 'By the way', 'Actually'],
+        correctIndex: 1,
+        explanationTh:
+          '`By the way` ใช้สำหรับเปลี่ยนเรื่องหรือนึกเรื่องใหม่ขึ้นมาถามแบบเนียนๆ ส่วน `Actually` = จริงๆ แล้ว และ `Basically` = สรุปหลักๆ คือ',
+      },
+    ],
+    speakingPractice: [
+      {
+        text: 'Actually, there is a small bug in the API, and this error message is really confusing.',
+        spokenCue: "AC-tual-ly, there'z-a small BUG in the A-P-I, an' this E-rror ME-ssage iz REAL-ly con-FU-zing.",
+        meaningTh: 'จริงๆ แล้วมีบั๊กเล็กๆ อยู่ใน API แล้วก็ข้อความเออเรอร์นี้น่างงมากเลยครับ',
+        tipTh: 'ฝึกเปิดด้วย `Actually,` แล้วเชื่อม `there is a` เป็น `there\'z-a` ให้ลื่นไหล',
+      },
+      {
+        text: 'Basically, the server is down right now. By the way, I am really tired after that tiring meeting.',
+        spokenCue: 'BA-si-cally, the SER-ver iz DOWN right now. By the WAY, I\'m REAL-ly TIRED af-ter that TI-ring MEE-ting.',
+        meaningTh: 'หลักๆ ก็คือตอนนี้เซิร์ฟเวอร์ล่มอยู่ เอ้อ ว่าแต่ผมรู้สึกเหนื่อยมากเลยหลังประชุมที่น่าเหนื่อยรอบนั้น',
+        tipTh: 'สังเกตการแยก `I\'m tired` (ผมรู้สึกเหนื่อย) กับ `tiring meeting` (ประชุมที่น่าเหนื่อย) ให้ชัดในประโยคเดียว',
+      },
+    ],
+  },
 ];
