@@ -525,20 +525,21 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       '`Just` วางหน้าคำไหนขยายคำนั้น | `If I were you` ใช้ `were` เพื่อย้ำว่าสมมติเอา | `The` = อันนั้นที่รู้กัน | `Since` + เวลา = ตั้งแต่, + เหตุผล = เพราะว่า',
     rows: [
       {
-        form: '6.1 `Just` (เพิ่งจะ / แค่) & เกมเมอร์เช็ก (`It\'s yours.` vs `It\'s just for you.`)',
-        meaningTh: 'วางหน้าคำไหนขยายคำนั้น + วิธีโยนของให้เพื่อนในเกมแบบไม่งง',
+        form: '6.1 `Just` (เพิ่งจะ / แค่), `yours / your` & แยกคนทำ vs คนโดนกระทำ',
+        meaningTh: 'วางหน้าคำไหนขยายคำนั้น + โยนของในเกม + แยก `I / he / they` กับ `me / him / them`',
         whenToUseTh:
-          'จำ 3 คู่นี้ไว้ ใช้ได้ทั้งในออฟฟิศและเวลาคุยไมค์เล่นเกมกับเพื่อนต่างชาติ:',
+          'จำ 4 คู่นี้ไว้ ใช้ได้ทั้งในออฟฟิศและเวลาคุยไมค์เล่นเกมกับเพื่อนต่างชาติ:',
         bullets: [
           '`Just` หน้าการกระทำ = เพิ่งจะ (*"I just arrived."*) | หน้าสิ่งของ/คำนาม = แค่ (*"It\'s just a test."*)',
           '`yours` (มี `s` จบประโยคได้เลย) vs `your` (ไม่มี `s` ต้องมีของต่อท้าย): *"It\'s yours."* vs *"It\'s your phone."*',
+          'แยกคำเรียกคนหน้าประโยค (**คนทำ**: `I`, `he`, `she`, `we`, `they`) vs ท้ายประโยค (**คนโดนกระทำ**: `me`, `him`, `her`, `us`, `them`) — หลังการกระทำหรือหลัง `to / for / with` ต้องใช้กลุ่มท้ายประโยคเสมอ!',
           'โยนปืนให้เพื่อนในเกม: *"It\'s yours. / Yours. / Grab it."* (เอาไปเลย ของนาย ใช้ได้กับทุกคน) vs *"It\'s just for you."* (อันนี้หามาให้นายคนเดียวเลยนะ เหมาะแซวเพื่อนสนิท)',
         ],
-        exampleEn: "I just arrived. Don't worry, it's just a test — and that loot is yours!",
-        exampleTh: 'ผมเพิ่งมาถึง ไม่ต้องห่วงมันแค่เทสต์เฉยๆ แล้วก็ของดรอปชิ้นนั้นของนายเลยนะ!',
-        rightExample: "It's yours. / It's your phone. / Grab it.",
-        wrongExample: "It's your. (จบห้วนๆ ไม่ได้ต้องมี s เป็น yours หรือมีของต่อท้าย)",
-        nativeNoteTh: 'เคล็ดลับเกมเมอร์: เวลาโยนปืนหรือเกราะให้เพื่อน ตะโกนสั้นๆ ว่า `"Yours! Grab it."` ธรรมชาติ 100%',
+        exampleEn: "I just arrived. Send it to him, tell me if it fails, and ask them — that loot is yours!",
+        exampleTh: 'ผมเพิ่งมาถึง ส่งไฟล์ให้เขา บอกผมถ้ามันพัง แล้วลองถามพวกเขาดู ส่วนของดรอปชิ้นนั้นของนายเลย!',
+        rightExample: "Send it to him. / Tell me. / Ask them. / It's yours.",
+        wrongExample: "Send it to he. / Tell I. / It's your.",
+        nativeNoteTh: 'เคล็ดลับจำ: หน้าประโยค = คนทำ (`He told...`) · ท้ายประโยค = คนรับ/โดนกระทำ (`...tell him / send it to him`) และโยนของในเกมพูดสั้นๆ ว่า `"Yours! Grab it."` ได้เลย',
       },
       {
         form: '6.2 `If` (ถ้า...) 2 แบบที่ใช้บ่อยสุด (และทำไม *"If I `were` you"* ไม่ใช้ `was`)',
@@ -573,21 +574,21 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
         nativeNoteTh: 'จำจังหวะเล่าเรื่อง: พูดครั้งแรกใช้ `a` (*"I found a bug"*) พอพูดถึงตัวเดิมอีกครั้งเปลี่ยนเป็น `the` (*"the bug"*)',
       },
       {
-        form: '6.4 `Since` (ตั้งแต่ / เพราะว่า) และ `As a` (ในฐานะ) vs `Like a` (เหมือนกับ)',
-        meaningTh: 'ตัวเชื่อมที่ทำให้ประโยคดูโตและโปรขึ้นทันที',
+        form: '6.4 `Since` vs `For` และ `As a` (ในฐานะ) vs `Like a` (เหมือนกับ)',
+        meaningTh: 'แยก "จุดเริ่มต้น vs จำนวนเวลา" และ "เป็นจริงๆ vs แค่คล้าย"',
         whenToUseTh:
-          'ดูคำที่ตามหลัง `Since` เพื่อแยกความหมาย และแยก `As a` (เป็นจริงๆ) กับ `Like a` (แค่คล้าย) ให้ชัด:',
+          'ดูคำที่ตามหลัง `Since` / `For` และแยก `As a` (เป็นจริงๆ) กับ `Like a` (แค่คล้าย) ให้ชัด:',
         bullets: [
-          '`Since` + เวลา = ตั้งแต่ (*"I have worked as a dev since 2019."*)',
+          '`Since` + จุดเริ่มต้นเวลา = ตั้งแต่ (*"since 2019"* → *"I have worked as a dev since 2019."*) | `For` + จำนวนเวลา = เป็นเวลา (*"for 6 years / for 2 hours"*)',
           '`Since` + เหตุผล = เพราะว่า (*"Since the API is down, we can\'t test it."*)',
           '`As a` = เป็นสิ่งนั้นจริงๆ (เปลี่ยนเป็น `as an` หน้าเสียงสระ เช่น `as an engineer`): *"I work as a Frontend Developer. / As a developer, I focus on performance. / I use my tablet as a second monitor."*',
           '`Like a` = แค่คล้ายหรือเก่งเหมือน (แต่ไม่ได้เป็นจริงๆ): *"You play like a pro."*',
         ],
-        exampleEn: "Since the API is down, we can't test it. As a developer, I focus on performance. You play like a pro!",
-        exampleTh: 'เพราะว่า API ล่มอยู่ เราเลยเทสต์มันไม่ได้ ในฐานะนักพัฒนาผมโฟกัสเรื่องความเร็ว แต่นายเล่นเก่งอย่างกับโปรเลย!',
-        rightExample: 'As a developer, I focus on performance. / You play like a pro.',
-        wrongExample: 'Like a developer, I work here. (ถ้าเป็นนักพัฒนาจริงๆ ต้องใช้ As a)',
-        nativeNoteTh: 'ใช้ `As a ...` เปิดประโยคตอนตอบสัมภาษณ์งาน เช่น `"As an engineer, I care about..."` ฟังดูโปรและมั่นใจสุดๆ',
+        exampleEn: "I have worked as a dev since 2019, and I have been fixing this for 2 hours. Since the API is down, we can't test it. You play like a pro!",
+        exampleTh: 'ผมทำงานเป็นนักพัฒนามาตั้งแต่ปี 2019 และนั่งแก้เรื่องนี้มา 2 ชั่วโมงแล้ว เพราะว่า API ล่มเราเลยเทสต์ไม่ได้ แต่นายเล่นเก่งอย่างกับโปรเลย!',
+        rightExample: 'since 2019 / for 6 years / for 2 hours / As a developer, I focus on performance. / You play like a pro.',
+        wrongExample: 'since 6 years / for 2019 / Like a developer, I work here.',
+        nativeNoteTh: 'จำง่ายๆ: ชี้จุดเริ่มบนปฏิทินใช้ `since` (`since 2019`) · นับจำนวนชั่วโมง/ปีใช้ `for` (`for 6 years`, `for 2 hours`)',
       },
     ],
     quizzes: [
@@ -692,6 +693,21 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
         rightExample: 'Actually, I already fixed it. / Basically, the server is down. / By the way, did you check my message?',
         wrongExample: 'Umm... server down... (เงียบเดดแอร์แล้วโยนคำสั้นๆ ห้วนๆ)',
         nativeNoteTh: 'ในที่ทำงานและสัมภาษณ์งาน `Basically,` กับ `Actually,` คือคำคู่บุญของสาย Tech ทั่วโลก ฝึกใช้ให้ติดปากได้เลย',
+      },
+      {
+        form: '7.4 เปรียบเทียบ (`-er` / `more` / `better`) + คำว่า "เยอะ" แบบกันตาย (`a lot of`)',
+        meaningTh: 'เทียบข้อดีข้อเสียในประชุมได้ทันที และหยุดสับสน `much` กับ `many` ตลอดกาล',
+        whenToUseTh:
+          '2 ทริคกันตายที่ช่วยให้คุณเสนอไอเดียและเล่าปริมาณงานได้ลื่นโดยไม่ต้องหยุดคิดเรื่องกฎนับได้/นับไม่ได้:',
+        bullets: [
+          'เปรียบเทียบให้เร็วกว่า/ดีกว่า: คำสั้นเติม `-er` (*`faster` / `easier`*), คำยาวใส่ `more` ข้างหน้า (*`more stable`*), และจำ 2 คำพิเศษคือ `better` (ดีกว่า) / `worse` (แย่กว่า)',
+          'คำว่า "เยอะ" แบบไม่สับสน `much / many`: ใช้ **`a lot of`** ตัวเดียวจบ! ใช้ได้กับทุกอย่างทั้งของนับได้และนับไม่ได้ (*"a lot of bugs / a lot of work / a lot of time"*)',
+        ],
+        exampleEn: 'This way is faster, and Next.js is better for this because it is more stable and saves a lot of time.',
+        exampleTh: 'วิธีนี้เร็วกว่า แล้ว Next.js ก็เหมาะกับงานนี้ดีกว่าเพราะเสถียรกว่าและประหยัดเวลาไปได้เยอะเลย',
+        rightExample: 'This way is faster. / Next.js is better for this. / a lot of bugs / a lot of work / a lot of time',
+        wrongExample: 'more fast / more good / many work / much bugs',
+        nativeNoteTh: 'จำทริคกันตาย: ถ้านึกไม่ออกว่าใช้ `much` หรือ `many` โยน `a lot of` ใส่ไปเลย ถูก 100% ทั้งภาษาพูดและคุยงานครับ',
       },
     ],
     quizzes: [
