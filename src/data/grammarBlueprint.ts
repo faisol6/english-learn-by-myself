@@ -738,4 +738,125 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       },
     ],
   },
+
+  // ==================== แก่นที่ 8 ====================
+  {
+    id: 'core-8-be-been-in-on-at',
+    badge: 'แก่นที่ 8 · ปิดจบสาย Tech & นัดหมายเป๊ะ',
+    shortTabLabel: '8. Be / Have been / In-On-At',
+    title: 'Be, Have Been, Resolved Status & In/On/At',
+    titleTh: 'การใช้ `be`, `have been`, ประโยค "ถูกทำ/แก้แล้ว" และ `in / on / at`',
+    whyNeededTh:
+      'ครบเครื่องเรื่องรายงานสถานะงานในแชต/Slack ว่า "บั๊กถูกแก้แล้ว โค้ดถูกปล่อยแล้ว" พร้อมแยก `be` vs `have been` และวิธีนัดประชุม/ชวนเล่นเกมด้วย `in / on / at` แบบไม่พลาดครับ',
+    quickFormulaTh:
+      '`be` คือร่างแม่ของ `is/am/are` เอาไว้ตามหลัง `will/could/to` | `have been` = เป็นมาตลอด / ทำติดกันมานาน / เคยไป / ถูกแก้แล้ว | นัดเวลาจำ 3 ชั้น: `in` (กว้าง) → `on` (วัน/แอป) → `at` (เวลาเป๊ะ)',
+    rows: [
+      {
+        form: '8.1 `be` (ร่างแม่ของ `is / am / are`) ใช้ตอนไหน?',
+        meaningTh: 'เจอตัวช่วยหรือ `to` เมื่อไหร่ ให้แปลง `is / am / are` กลับเป็น `be` ทันที',
+        whenToUseTh:
+          'ใช้ `be` ใน 2 จังหวะหลักๆ ที่เจอบ่อยที่สุดในชีวิตประจำวันและการคุยงาน:',
+        bullets: [
+          'ตามหลังตัวช่วย (`will` `can` `could` `should` `would` `have to` `want to`) ห้ามใช้ `is / am / are`: *"It will be fine. / I want to be a senior developer. / I have to be there at 10 AM."*',
+          'สั่งหรือเตือนสั้นๆ ให้คนอื่นทำตาม: *"Be careful! / Be ready."*',
+        ],
+        exampleEn: 'It will be fine. I want to be a senior developer, and I have to be there at 10 AM.',
+        exampleTh: 'เดี๋ยวมันก็จะดีเอง ผมอยากเป็น senior developer และผมต้องไปอยู่ที่นั่นตอน 10 โมงเช้า',
+        rightExample: 'I want to be a dev. / It will be fine. / Be careful!',
+        wrongExample: 'I want to is a dev. / I want to am a dev. / It will is fine.',
+        nativeNoteTh: 'จำง่ายๆ: หลัง `to` หรือหลัง `will / can / could / should / would` ไม่มี `is / am / are` ในโลก มีแต่ `be` เท่านั้น!',
+      },
+      {
+        form: '8.2 `have been` / `has been` (เป็นมาตลอด / ทำติดกันมานาน / เคยไป)',
+        meaningTh: '3 อารมณ์ของ `have been` ที่เจ้าของภาษาใช้ทุกวัน',
+        whenToUseTh:
+          'เห็น `have been / has been` อย่าเพิ่งงง ให้ดูคำที่ตามหลังก็จะจับอารมณ์ได้ทันที:',
+        bullets: [
+          'เป็น / รู้สึก มาตั้งแต่อดีตจนถึงตอนนี้: *"I have been a developer since 2019. / I have been busy all day."*',
+          'ทำต่อเนื่องติดกันมาตลอดจนถึงตอนนี้ (`have been` + `-ing`): *"I have been fixing this bug for 2 hours."* (นั่งแก้มา 2 ชม. ติดแล้ว!)',
+          'เคยไปสถานที่นั้นมาแล้ว (`have been to`): *"I have been to Japan. / Have you ever been to Bangkok?"*',
+        ],
+        exampleEn: 'I have been a developer since 2019, and I have been fixing this bug for 2 hours!',
+        exampleTh: 'ผมเป็นนักพัฒนามาตั้งแต่ปี 2019 และตอนนี้นั่งแก้บั๊กตัวนี้ติดกันมา 2 ชั่วโมงแล้ว!',
+        rightExample: 'I have been busy all day. / She has been to Japan.',
+        wrongExample: 'I am busy since morning. / I have been go to Japan.',
+        nativeNoteTh: 'เคล็ดลับจำ: ใช้กฎเดิมเป๊ะ `I / You / We / They` ใช้ `have been` | 1 คน/1 ชิ้น (`He / She / It / The server`) ใช้ `has been`',
+      },
+      {
+        form: '8.3 รายงานสถานะว่า "ถูกทำ / แก้เรียบร้อยแล้ว" (`is / was / has been` + ช่อง 3)',
+        meaningTh: 'ประโยคยอดฮิตในแชตงานเวลาบอกผลลัพธ์โดยไม่เน้นว่าใครทำ',
+        whenToUseTh:
+          'เวลาอัปเดตงานใน Slack, Discord หรืออีเมลว่าปัญหาจัดการเสร็จแล้ว ให้วางชื่อสิ่งนั้นไว้หน้าสุดแล้วตามด้วย `is / was / has been` + การกระทำช่อง 3:',
+        bullets: [
+          '*"The bug is fixed."* (บั๊กถูกแก้แล้ว)',
+          '*"The code was deployed yesterday."* (โค้ดถูกปล่อยขึ้นระบบไปเมื่อวานแล้ว)',
+          '*"The issue has been resolved."* (ปัญหานี้ได้รับการแก้ไขเรียบร้อยแล้ว)',
+        ],
+        exampleEn: 'The bug is fixed, the code was deployed yesterday, and the issue has been resolved.',
+        exampleTh: 'บั๊กถูกแก้แล้ว โค้ดถูกปล่อยขึ้นระบบไปเมื่อวาน และปัญหานี้ได้รับการแก้ไขเรียบร้อยแล้วครับ',
+        rightExample: 'The issue has been resolved. / The code was deployed yesterday.',
+        wrongExample: 'The issue have been resolved. / The code deployed yesterday. (โค้ดปล่อยตัวเองไม่ได้ ต้องใส่ was)',
+        nativeNoteTh: 'จำคู่โปรในแชตงาน: ปัญหา 1 เรื่องใช้ `The issue has been resolved.` (สุภาพและเป็นมืออาชีพมาก)',
+      },
+      {
+        form: '8.4 `In / On / At` เวลานัดประชุมหรือชวนเล่นเกม (จำแบบ กว้าง → กลาง → เป๊ะ)',
+        meaningTh: 'จำภาพ 3 ชั้นเหมือนกรวย ไม่ต้องมานั่งท่องจำทีละคำ',
+        whenToUseTh:
+          'เรียงจากภาพใหญ่ที่สุดลงมาหาจุดที่เป๊ะที่สุด:',
+        bullets: [
+          '`In` (กว้างๆ = ปี, เดือน, เมือง, ประเทศ): *"in 2026 / in May / in Thailand"*',
+          '`On` (กลางๆ = วัน, วันที่, บนแอป/หน้าจอ): *"on Monday / on Zoom / on Discord"*',
+          '`At` (จุดเป๊ะๆ = เวลา, สถานที่เฉพาะ): *"at 10 AM / at home / at the office"*',
+        ],
+        exampleEn: "Let's meet on Discord at 9 PM, and we have a team sync on Monday at 10 AM.",
+        exampleTh: 'เจอกันในดิสคอร์ดตอน 3 ทุ่มนะ แล้วเรามีประชุมทีมวันจันทร์ตอน 10 โมงเช้า',
+        rightExample: "Let's meet on Discord at 9 PM. / See you on Monday at 10 AM.",
+        wrongExample: "Let's meet in Monday in 10 AM. / See you at Discord.",
+        nativeNoteTh: 'จำทริคสายเกม & สายทำงาน: แอป/หน้าจอ (`Zoom`, `Discord`, `Slack`) ใช้ `on` | เวลาเป๊ะๆ (`9 PM`, `10 AM`) ใช้ `at` เสมอ!',
+      },
+    ],
+    quizzes: [
+      {
+        id: 'q-c8-1',
+        promptTh: 'อยากบอกเป้าหมายตัวเองว่า "ผมอยากเป็น senior developer" หลัง `want to` ต้องใช้คำไหน?',
+        sentenceWithBlank: 'I want to ___ a senior developer.',
+        options: ['is', 'am', 'be'],
+        correctIndex: 2,
+        explanationTh:
+          'หลัง `want to` (และหลัง `will / could / should / have to`) ห้ามใช้ `is / am / are` ต้องใช้ร่างแม่คือ `be` → `I want to be a senior developer.`',
+      },
+      {
+        id: 'q-c8-2',
+        promptTh: 'จะพิมพ์อัปเดตในแชตทีมว่า "ปัญหานี้ได้รับการแก้ไขเรียบร้อยแล้ว" (`The issue` มี 1 เรื่อง)',
+        sentenceWithBlank: 'Update: The issue ___ resolved.',
+        options: ['have been', 'has been', 'be'],
+        correctIndex: 1,
+        explanationTh:
+          '`The issue` มี 1 เรื่อง (1 ชิ้นลงท้ายด้วย `s`) จึงใช้ `has been` + ช่อง 3 → `The issue has been resolved.`',
+      },
+      {
+        id: 'q-c8-3',
+        promptTh: 'นัดประชุมกับทีมวันจันทร์ตอน 10 โมงเช้า เลือกคู่ `in / on / at` ให้เป๊ะตามกฎ 3 ชั้น',
+        sentenceWithBlank: "Let's meet ___ Monday ___ 10 AM.",
+        options: ['in / on', 'on / at', 'at / in'],
+        correctIndex: 1,
+        explanationTh:
+          'วัน (`Monday`) อยู่ชั้นกลางใช้ `on` ส่วนเวลาเป๊ะๆ (`10 AM`) อยู่ชั้นเป๊ะสุดใช้ `at` → `Let\'s meet on Monday at 10 AM.`',
+      },
+    ],
+    speakingPractice: [
+      {
+        text: "I have been fixing this bug for two hours, and the issue has finally been resolved.",
+        spokenCue: "I've been FIX-ing this BUG for TWO hours, an' the I-ssue haz FI-nal-ly been re-SOLVED.",
+        meaningTh: 'ผมนั่งแก้บั๊กตัวนี้ติดกันมาสองชั่วโมงแล้ว และตอนนี้ปัญหาได้รับการแก้ไขเรียบร้อยแล้วครับ',
+        tipTh: 'สังเกตการใช้ `I\'ve been fixing` (ทำติดกันมา 2 ชม.) คู่กับ `the issue has been resolved` (ปัญหาถูกแก้เรียบร้อยแล้ว)',
+      },
+      {
+        text: "I want to be ready for the release, so let's meet on Discord at 9 PM.",
+        spokenCue: "I WAN-na be RE-dy for the re-LEASE, so let's MEET on DIS-cord at NINE PM.",
+        meaningTh: 'ผมอยากเตรียมตัวให้พร้อมก่อนปล่อยงาน งั้นเรามาเจอกันในดิสคอร์ดตอน 3 ทุ่มนะ',
+        tipTh: 'ฝึกใช้ `want to be` (ลดเสียงเป็น `wanna be`) คู่กับ `on Discord` และ `at 9 PM` ให้คล่องปาก',
+      },
+    ],
+  },
 ];
